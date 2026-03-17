@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply for a Trade / Wholesale Account | CRH Australia</title>
+  <meta name="description" content="Apply online for a CRH Australia trade account. Access trade pricing, credit terms and bulk ordering. Applications reviewed within 2 business days.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.crh.com.au/trade-application">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="layout.css">
+
+  <style>
+    .trade-app-wrapper {
+      padding: var(--spacing-8) 0 var(--spacing-16);
+    }
+    .trade-app-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .step-form-section {
+      display: none;
+    }
+    .step-form-section.active {
+      display: block;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-4);
+    }
+    @media (max-width: 599px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    .save-draft-bar {
+      position: sticky;
+      bottom: 0;
+      background: var(--color-white);
+      border-top: 1px solid var(--color-border);
+      padding: var(--spacing-3) 0;
+      z-index: 10;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+    }
+    .step-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--spacing-8);
+    }
+    .review-section {
+      margin-bottom: var(--spacing-6);
+      padding: var(--spacing-4);
+      background: var(--color-light);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+    }
+    .review-section__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--spacing-3);
+    }
+    .review-section__title {
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--font-size-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-mid);
+    }
+    .review-item {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: var(--spacing-2);
+      padding: var(--spacing-1) 0;
+      font-size: var(--font-size-sm);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .review-item:last-child { border-bottom: none; }
+    .review-item dt { color: var(--color-mid); }
+    .review-item dd { font-weight: var(--font-weight-medium); }
+    /* Confirmation page */
+    .confirmation-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: var(--radius-full);
+      background-color: #F0FBF4;
+      border: 3px solid var(--color-success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--spacing-6);
+      font-size: 2.5rem;
+    }
+    .draft-saved-toast {
+      position: fixed;
+      bottom: 80px;
+      right: var(--spacing-6);
+      background: var(--color-dark);
+      color: var(--color-white);
+      padding: var(--spacing-3) var(--spacing-6);
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-sm);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      gap: var(--spacing-2);
+      box-shadow: var(--shadow-lg);
+    }
+    .draft-saved-toast.show { display: flex; }
+  </style>
+</head>
+<body class="page-wrapper">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- TOP BAR -->
+  <div class="top-bar" role="banner">
+    <div class="container">
+      <div class="top-bar__contact">
+        <a href="tel:+61395550100" class="top-bar__link" aria-label="Call CRH Australia on 03 9555 0100">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.89 9.69a19.79 19.79 0 01-3.07-8.67A2 2 0 012.81 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 8.6a16 16 0 006.29 6.29l1-.97a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>03 9555 0100</a>
+        <a href="mailto:sales@crh.com.au" class="top-bar__link" aria-label="Email sales@crh.com.au">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>sales@crh.com.au</a>
+      </div>
+      <div class="top-bar__right"><a href="/track-order" class="top-bar__link" aria-label="Track your order">Track My Order</a></div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header__inner">
+        <a href="index.html" class="header__logo" aria-label="CRH Australia — Home">
+          <div><span class="header__logo-text">CRH Australia</span><span class="header__logo-sub">Trade Hardware Specialists</span></div>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <ul class="main-nav__list" role="list">
+            <li class="main-nav__item"><a href="index.html" class="main-nav__link">Home</a></li>
+            <li class="main-nav__item">
+              <button class="main-nav__link" aria-haspopup="true" aria-expanded="false" aria-controls="products-mega-menu" id="products-nav-btn">Products <svg class="nav-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+              <div class="mega-menu" id="products-mega-menu" aria-hidden="true" role="region" aria-label="Product categories">
+                <div class="mega-menu__grid">
+                  <a href="/products/coolroom-hardware" class="mega-menu__item"><span class="mega-menu__icon" aria-hidden="true">❄️</span><div><div class="mega-menu__name">Coolroom Hardware</div><div class="mega-menu__desc">Hinges, latches, handles &amp; seals</div></div></a>
+                  <a href="/products/refrigeration-components" class="mega-menu__item"><span class="mega-menu__icon" aria-hidden="true">🔧</span><div><div class="mega-menu__name">Refrigeration Components</div></div></a>
+                  <a href="/products/fasteners" class="mega-menu__item"><span class="mega-menu__icon" aria-hidden="true">🔩</span><div><div class="mega-menu__name">Fasteners</div></div></a>
+                  <a href="/products/building-materials" class="mega-menu__item"><span class="mega-menu__icon" aria-hidden="true">🏗️</span><div><div class="mega-menu__name">Building Materials</div></div></a>
+                  <a href="/products/tools-accessories" class="mega-menu__item"><span class="mega-menu__icon" aria-hidden="true">🛠️</span><div><div class="mega-menu__name">Tools &amp; Accessories</div></div></a>
+                  <a href="/products/clearance" class="mega-menu__item"><span class="mega-menu__icon" aria-hidden="true">🏷️</span><div><div class="mega-menu__name">Clearance</div></div></a>
+                </div>
+                <div class="mega-menu__footer"><a href="products.html" class="btn btn-primary btn-sm">Browse All Products</a></div>
+              </div>
+            </li>
+            <li class="main-nav__item"><a href="trade-application.html" class="main-nav__link" aria-current="page">Trade Account</a></li>
+            <li class="main-nav__item"><a href="/catalogues" class="main-nav__link">Catalogues</a></li>
+            <li class="main-nav__item"><a href="/about" class="main-nav__link">About</a></li>
+            <li class="main-nav__item"><a href="/contact" class="main-nav__link">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header__ctas">
+          <a href="login.html" class="btn btn-secondary btn-sm">Trade Login</a>
+          <a href="products.html" class="btn btn-primary btn-sm">Shop Now</a>
+        </div>
+        <button class="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="hamburger__bar"></span><span class="hamburger__bar"></span><span class="hamburger__bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-nav__overlay" id="mobile-nav-overlay"></div>
+    <div class="mobile-nav__drawer">
+      <div class="mobile-nav__header"><span class="header__logo-text">CRH Australia</span><button class="mobile-nav__close" id="mobile-nav-close" aria-label="Close navigation menu">✕</button></div>
+      <div class="mobile-nav__links">
+        <a href="index.html" class="mobile-nav__link">Home</a>
+        <a href="products.html" class="mobile-nav__link">Products</a>
+        <a href="trade-application.html" class="mobile-nav__link">Trade Account</a>
+        <a href="/about" class="mobile-nav__link">About</a>
+        <a href="/contact" class="mobile-nav__link">Contact</a>
+      </div>
+      <div class="mobile-nav__ctas">
+        <a href="login.html" class="btn btn-secondary btn-full">Trade Login</a>
+        <a href="products.html" class="btn btn-primary btn-full">Shop Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================================================================
+       MAIN
+       ================================================================ -->
+  <main id="main-content">
+
+    <!-- Draft Resume Banner -->
+    <div id="draft-banner" class="alert alert-info" role="alert" style="display:none;margin:0;border-radius:0;border-left:none;border-right:none;border-top:none;">
+      <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--spacing-3);">
+        <div style="display:flex;align-items:center;gap:var(--spacing-3);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <strong>Welcome back!</strong> You have a saved application. Continue where you left off?
+        </div>
+        <div style="display:flex;gap:var(--spacing-2);">
+          <button class="btn btn-primary btn-sm" id="restore-draft-btn">Continue Application</button>
+          <button class="btn btn-ghost btn-sm" id="dismiss-draft-btn">Start Fresh</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="trade-app-wrapper">
+      <div class="container">
+        <div class="trade-app-inner">
+
+          <!-- Page Heading -->
+          <div class="text-center" style="margin-bottom:var(--spacing-8);">
+            <h1>Apply for a Trade Account</h1>
+            <p class="text-mid">Complete the 4 steps below to apply for your CRH Australia trade account. We'll review your application within 2 business days.</p>
+          </div>
+
+          <!-- ==========================================
+               PROGRESS INDICATOR
+               ========================================== -->
+          <nav aria-label="Application progress — step 1 of 4">
+            <div class="progress-steps" id="progress-steps" role="list">
+              <div class="step active" id="step-indicator-1" role="listitem" aria-label="Step 1: Business Details — current step">
+                <div class="step__number" aria-hidden="true">1</div>
+                <div class="step__label">Business Details</div>
+              </div>
+              <div class="step" id="step-indicator-2" role="listitem" aria-label="Step 2: Contact and Delivery — upcoming">
+                <div class="step__number" aria-hidden="true">2</div>
+                <div class="step__label">Contact &amp; Delivery</div>
+              </div>
+              <div class="step" id="step-indicator-3" role="listitem" aria-label="Step 3: Trading Terms — upcoming">
+                <div class="step__number" aria-hidden="true">3</div>
+                <div class="step__label">Trading Terms</div>
+              </div>
+              <div class="step" id="step-indicator-4" role="listitem" aria-label="Step 4: Review and Submit — upcoming">
+                <div class="step__number" aria-hidden="true">4</div>
+                <div class="step__label">Review &amp; Submit</div>
+              </div>
+            </div>
+          </nav>
+
+          <div id="step-count-display" aria-live="polite" class="sr-only">Step 1 of 4: Business Details</div>
+
+          <!-- ==========================================
+               STEP 1 — Business Details
+               ========================================== -->
+          <section class="step-form-section active card" id="step-1" aria-labelledby="step1-heading">
+            <div class="card-header" id="step1-heading">
+              <span style="font-size:var(--font-size-xs);color:var(--color-mid);font-weight:normal;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:2px;">Step 1 of 4</span>
+              Business Details
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="form-label" for="business-name">Business / Company Name <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="business-name" name="businessName" class="form-control" autocomplete="organization" required aria-required="true" aria-describedby="business-name-error" placeholder="e.g. Smith Refrigeration Pty Ltd">
+                <div class="form-error" id="business-name-error" role="alert" style="display:none;">Please enter your business name.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="abn">Australian Business Number (ABN) <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="abn" name="abn" class="form-control" inputmode="numeric" maxlength="11" required aria-required="true" aria-describedby="abn-hint abn-error" placeholder="e.g. 12345678901">
+                <div class="form-hint" id="abn-hint">Enter your 11-digit ABN. We'll verify it automatically.</div>
+                <div class="form-error" id="abn-error" role="alert" style="display:none;">Please enter a valid 11-digit ABN.</div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="business-type">Business Type <span class="required" aria-hidden="true">*</span></label>
+                  <select id="business-type" name="businessType" class="form-control" required aria-required="true" aria-describedby="business-type-error">
+                    <option value="" disabled selected>Select business type</option>
+                    <option value="contractor">Contractor</option>
+                    <option value="wholesaler">Wholesaler</option>
+                    <option value="retailer">Retailer</option>
+                    <option value="builder">Builder</option>
+                    <option value="hvac">HVAC / Refrigeration Technician</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <div class="form-error" id="business-type-error" role="alert" style="display:none;">Please select a business type.</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="years-operation">Years in Operation <span class="required" aria-hidden="true">*</span></label>
+                  <select id="years-operation" name="yearsOperation" class="form-control" required aria-required="true" aria-describedby="years-error">
+                    <option value="" disabled selected>Select years</option>
+                    <option value="less-1">Less than 1 year</option>
+                    <option value="1-2">1–2 years</option>
+                    <option value="3-5">3–5 years</option>
+                    <option value="6-10">6–10 years</option>
+                    <option value="10+">10+ years</option>
+                  </select>
+                  <div class="form-error" id="years-error" role="alert" style="display:none;">Please select years of operation.</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="website">Business Website <span style="font-weight:normal;color:var(--color-mid);">(optional)</span></label>
+                <input type="url" id="website" name="website" class="form-control" autocomplete="url" placeholder="https://www.yourbusiness.com.au" aria-describedby="website-hint">
+                <div class="form-hint" id="website-hint">If your business has a website, please enter the full URL including https://</div>
+              </div>
+
+              <div class="step-nav">
+                <div></div>
+                <button type="button" class="btn btn-primary" id="step1-next">
+                  Continue to Contact Details
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==========================================
+               STEP 2 — Contact & Delivery
+               ========================================== -->
+          <section class="step-form-section card" id="step-2" aria-labelledby="step2-heading">
+            <div class="card-header" id="step2-heading">
+              <span style="font-size:var(--font-size-xs);color:var(--color-mid);font-weight:normal;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:2px;">Step 2 of 4</span>
+              Contact &amp; Delivery Details
+            </div>
+            <div class="card-body">
+              <h3 style="font-size:var(--font-size-base);margin-bottom:var(--spacing-4);color:var(--color-mid);font-weight:var(--font-weight-semibold);">Primary Contact</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="contact-name">Full Name <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="contact-name" name="contactName" class="form-control" autocomplete="name" required aria-required="true" aria-describedby="contact-name-error">
+                  <div class="form-error" id="contact-name-error" role="alert" style="display:none;">Please enter your name.</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="job-title">Job Title <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="job-title" name="jobTitle" class="form-control" autocomplete="organization-title" required aria-required="true" aria-describedby="job-title-error" placeholder="e.g. Owner, Manager, Purchasing Officer">
+                  <div class="form-error" id="job-title-error" role="alert" style="display:none;">Please enter your job title.</div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="contact-phone">Phone Number <span class="required" aria-hidden="true">*</span></label>
+                  <input type="tel" id="contact-phone" name="phone" class="form-control" autocomplete="tel" required aria-required="true" aria-describedby="phone-error" placeholder="e.g. 03 9555 0100">
+                  <div class="form-error" id="phone-error" role="alert" style="display:none;">Please enter a valid phone number.</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contact-email">Email Address <span class="required" aria-hidden="true">*</span></label>
+                  <input type="email" id="contact-email" name="email" class="form-control" autocomplete="email" required aria-required="true" aria-describedby="email-error" placeholder="you@business.com.au">
+                  <div class="form-error" id="email-error" role="alert" style="display:none;">Please enter a valid email address.</div>
+                </div>
+              </div>
+
+              <hr style="margin:var(--spacing-6) 0;">
+              <h3 style="font-size:var(--font-size-base);margin-bottom:var(--spacing-4);color:var(--color-mid);font-weight:var(--font-weight-semibold);">Business Address</h3>
+              <div class="form-group">
+                <label class="form-label" for="biz-street">Street Address <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="biz-street" name="bizStreet" class="form-control" autocomplete="address-line1" required aria-required="true" placeholder="Street number and name">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="biz-suburb">Suburb <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="biz-suburb" name="bizSuburb" class="form-control" autocomplete="address-level2" required aria-required="true">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="biz-state">State <span class="required" aria-hidden="true">*</span></label>
+                  <select id="biz-state" name="bizState" class="form-control" required aria-required="true">
+                    <option value="" disabled selected>Select state</option>
+                    <option value="VIC">Victoria (VIC)</option>
+                    <option value="NSW">New South Wales (NSW)</option>
+                    <option value="QLD">Queensland (QLD)</option>
+                    <option value="SA">South Australia (SA)</option>
+                    <option value="WA">Western Australia (WA)</option>
+                    <option value="TAS">Tasmania (TAS)</option>
+                    <option value="ACT">Australian Capital Territory (ACT)</option>
+                    <option value="NT">Northern Territory (NT)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group" style="max-width:180px;">
+                <label class="form-label" for="biz-postcode">Postcode <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="biz-postcode" name="bizPostcode" class="form-control" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required aria-required="true">
+              </div>
+
+              <hr style="margin:var(--spacing-6) 0;">
+              <h3 style="font-size:var(--font-size-base);margin-bottom:var(--spacing-4);color:var(--color-mid);font-weight:var(--font-weight-semibold);">Preferred Delivery Address</h3>
+              <div class="form-group">
+                <label class="form-check" for="same-address">
+                  <input type="checkbox" id="same-address" name="sameAddress" class="form-check-input">
+                  <span class="form-check-label">Same as business address</span>
+                </label>
+              </div>
+              <div id="delivery-address-fields">
+                <div class="form-group">
+                  <label class="form-label" for="del-street">Street Address</label>
+                  <input type="text" id="del-street" name="delStreet" class="form-control" autocomplete="shipping address-line1" placeholder="Street number and name">
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="del-suburb">Suburb</label>
+                    <input type="text" id="del-suburb" name="delSuburb" class="form-control" autocomplete="shipping address-level2">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="del-state">State</label>
+                    <select id="del-state" name="delState" class="form-control" autocomplete="shipping address-level1">
+                      <option value="">Select state</option>
+                      <option value="VIC">Victoria (VIC)</option>
+                      <option value="NSW">New South Wales (NSW)</option>
+                      <option value="QLD">Queensland (QLD)</option>
+                      <option value="SA">South Australia (SA)</option>
+                      <option value="WA">Western Australia (WA)</option>
+                      <option value="TAS">Tasmania (TAS)</option>
+                      <option value="ACT">Australian Capital Territory (ACT)</option>
+                      <option value="NT">Northern Territory (NT)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group" style="max-width:180px;">
+                  <label class="form-label" for="del-postcode">Postcode</label>
+                  <input type="text" id="del-postcode" name="delPostcode" class="form-control" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="shipping postal-code">
+                </div>
+              </div>
+
+              <div class="step-nav">
+                <button type="button" class="btn btn-ghost" id="step2-back">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                  Back
+                </button>
+                <button type="button" class="btn btn-primary" id="step2-next">
+                  Continue to Trading Terms
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==========================================
+               STEP 3 — Trading Terms
+               ========================================== -->
+          <section class="step-form-section card" id="step-3" aria-labelledby="step3-heading">
+            <div class="card-header" id="step3-heading">
+              <span style="font-size:var(--font-size-xs);color:var(--color-mid);font-weight:normal;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:2px;">Step 3 of 4</span>
+              Trading Terms
+            </div>
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="credit-limit">Requested Credit Limit <span class="required" aria-hidden="true">*</span></label>
+                  <select id="credit-limit" name="creditLimit" class="form-control" required aria-required="true" aria-describedby="credit-limit-hint">
+                    <option value="" disabled selected>Select credit limit</option>
+                    <option value="5000">Up to $5,000</option>
+                    <option value="10000">$5,001 – $10,000</option>
+                    <option value="20000">$10,001 – $20,000</option>
+                    <option value="50000">$20,001 – $50,000</option>
+                    <option value="50000+">More than $50,000</option>
+                  </select>
+                  <div class="form-hint" id="credit-limit-hint">Subject to credit assessment and approval.</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="payment-terms">Preferred Payment Terms <span class="required" aria-hidden="true">*</span></label>
+                  <select id="payment-terms" name="paymentTerms" class="form-control" required aria-required="true">
+                    <option value="" disabled selected>Select payment terms</option>
+                    <option value="cod">Cash on Delivery (COD)</option>
+                    <option value="7">7 Days</option>
+                    <option value="14">14 Days</option>
+                    <option value="30">30 Days (subject to approval)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="hear-about">How Did You Hear About Us? <span style="font-weight:normal;color:var(--color-mid);">(optional)</span></label>
+                <select id="hear-about" name="hearAbout" class="form-control">
+                  <option value="">Select one</option>
+                  <option value="google">Google Search</option>
+                  <option value="referral">Referral from another business</option>
+                  <option value="trade-show">Trade Show / Expo</option>
+                  <option value="social-media">Social Media</option>
+                  <option value="existing-customer">Existing CRH customer</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <div class="form-label" id="docs-label">Upload Business Documents <span style="font-weight:normal;color:var(--color-mid);">(optional)</span></div>
+                <div class="drop-zone" id="drop-zone" role="button" tabindex="0" aria-labelledby="docs-label" aria-describedby="docs-hint">
+                  <div class="drop-zone__icon" aria-hidden="true">📎</div>
+                  <div class="drop-zone__text">Drag and drop files here, or <span style="color:var(--color-primary);text-decoration:underline;">browse to select</span></div>
+                  <div class="drop-zone__hint" id="docs-hint">Accepted: PDF, JPG, PNG. Maximum 10MB per file. You may upload business registration, insurance certificate or trade licence.</div>
+                </div>
+                <input type="file" id="file-upload" name="documents" multiple accept=".pdf,.jpg,.jpeg,.png" class="sr-only" aria-labelledby="docs-label" aria-describedby="docs-hint">
+                <div id="file-list" aria-live="polite" style="margin-top:var(--spacing-3);"></div>
+              </div>
+
+              <div class="step-nav">
+                <button type="button" class="btn btn-ghost" id="step3-back">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                  Back
+                </button>
+                <button type="button" class="btn btn-primary" id="step3-next">
+                  Review Application
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==========================================
+               STEP 4 — Review & Submit
+               ========================================== -->
+          <section class="step-form-section card" id="step-4" aria-labelledby="step4-heading">
+            <div class="card-header" id="step4-heading">
+              <span style="font-size:var(--font-size-xs);color:var(--color-mid);font-weight:normal;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:2px;">Step 4 of 4</span>
+              Review &amp; Submit
+            </div>
+            <div class="card-body">
+              <p style="color:var(--color-mid);margin-bottom:var(--spacing-6);">Please review your application details below. Use the edit buttons to make any changes before submitting.</p>
+
+              <!-- Business Details Review -->
+              <div class="review-section">
+                <div class="review-section__header">
+                  <div class="review-section__title">Business Details</div>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="goToStep(1)" aria-label="Edit business details">Edit</button>
+                </div>
+                <dl>
+                  <div class="review-item"><dt>Business Name</dt><dd id="review-business-name">—</dd></div>
+                  <div class="review-item"><dt>ABN</dt><dd id="review-abn">—</dd></div>
+                  <div class="review-item"><dt>Business Type</dt><dd id="review-business-type">—</dd></div>
+                  <div class="review-item"><dt>Years in Operation</dt><dd id="review-years">—</dd></div>
+                  <div class="review-item"><dt>Website</dt><dd id="review-website">—</dd></div>
+                </dl>
+              </div>
+
+              <!-- Contact Review -->
+              <div class="review-section">
+                <div class="review-section__header">
+                  <div class="review-section__title">Contact &amp; Delivery</div>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="goToStep(2)" aria-label="Edit contact and delivery details">Edit</button>
+                </div>
+                <dl>
+                  <div class="review-item"><dt>Contact Name</dt><dd id="review-contact-name">—</dd></div>
+                  <div class="review-item"><dt>Job Title</dt><dd id="review-job-title">—</dd></div>
+                  <div class="review-item"><dt>Phone</dt><dd id="review-phone">—</dd></div>
+                  <div class="review-item"><dt>Email</dt><dd id="review-email">—</dd></div>
+                  <div class="review-item"><dt>Business Address</dt><dd id="review-biz-address">—</dd></div>
+                </dl>
+              </div>
+
+              <!-- Trading Terms Review -->
+              <div class="review-section">
+                <div class="review-section__header">
+                  <div class="review-section__title">Trading Terms</div>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="goToStep(3)" aria-label="Edit trading terms">Edit</button>
+                </div>
+                <dl>
+                  <div class="review-item"><dt>Credit Limit</dt><dd id="review-credit">—</dd></div>
+                  <div class="review-item"><dt>Payment Terms</dt><dd id="review-payment-terms">—</dd></div>
+                  <div class="review-item"><dt>Heard About Us</dt><dd id="review-hear-about">—</dd></div>
+                </dl>
+              </div>
+
+              <!-- Declaration -->
+              <div class="form-group" style="margin-top:var(--spacing-6);">
+                <label class="form-check" for="declaration">
+                  <input type="checkbox" id="declaration" name="declaration" class="form-check-input" required aria-required="true" aria-describedby="declaration-error">
+                  <span class="form-check-label">
+                    I declare that the information provided in this application is true and correct.
+                    I agree to CRH Australia's
+                    <a href="/terms-conditions" style="color:var(--color-primary);">Terms &amp; Conditions</a> and
+                    <a href="/trade-credit-terms" style="color:var(--color-primary);">Trade Credit Terms</a>,
+                    and I authorise CRH Australia to conduct a credit check if required.
+                  </span>
+                </label>
+                <div class="form-error" id="declaration-error" role="alert" style="display:none;">You must accept the declaration to submit your application.</div>
+              </div>
+
+              <div class="step-nav">
+                <button type="button" class="btn btn-ghost" id="step4-back">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                  Back
+                </button>
+                <button type="button" class="btn btn-primary btn-lg" id="submit-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+                  Submit Application
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==========================================
+               CONFIRMATION PAGE
+               ========================================== -->
+          <section class="step-form-section" id="step-confirmation" aria-labelledby="confirm-heading">
+            <div class="text-center" style="padding:var(--spacing-12) 0;">
+              <div class="confirmation-icon" aria-hidden="true">✓</div>
+              <h1 id="confirm-heading">Application Received — Thank You!</h1>
+              <p style="font-size:var(--font-size-md);color:var(--color-mid);margin-top:var(--spacing-3);margin-bottom:var(--spacing-6);">
+                Your trade account application has been received and is now under review.
+              </p>
+
+              <div class="card" style="text-align:left;margin-bottom:var(--spacing-6);">
+                <div class="card-body">
+                  <h2 style="font-size:var(--font-size-lg);margin-bottom:var(--spacing-4);">What Happens Next?</h2>
+                  <div style="display:flex;flex-direction:column;gap:var(--spacing-4);">
+                    <div style="display:flex;align-items:flex-start;gap:var(--spacing-3);">
+                      <div style="width:32px;height:32px;border-radius:50%;background:var(--color-primary);color:white;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0;font-size:var(--font-size-sm);">1</div>
+                      <div><strong>Application under review</strong><br><span style="color:var(--color-mid);font-size:var(--font-size-sm);">Our team will review your application and verify your ABN and business details.</span></div>
+                    </div>
+                    <div style="display:flex;align-items:flex-start;gap:var(--spacing-3);">
+                      <div style="width:32px;height:32px;border-radius:50%;background:var(--color-primary);color:white;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0;font-size:var(--font-size-sm);">2</div>
+                      <div><strong>Credit assessment</strong><br><span style="color:var(--color-mid);font-size:var(--font-size-sm);">If applicable, a standard credit assessment will be conducted.</span></div>
+                    </div>
+                    <div style="display:flex;align-items:flex-start;gap:var(--spacing-3);">
+                      <div style="width:32px;height:32px;border-radius:50%;background:var(--color-success);color:white;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0;font-size:var(--font-size-sm);">3</div>
+                      <div><strong>Approval notification</strong><br><span style="color:var(--color-mid);font-size:var(--font-size-sm);">You'll receive an email with your account approval within <strong>2 business days</strong>. Your application reference is <strong id="ref-number">—</strong>.</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="alert alert-info" style="text-align:left;margin-bottom:var(--spacing-6);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <div>Have questions? Contact our trade team: <a href="tel:+61395550100" style="color:var(--color-info);">03 9555 0100</a> or <a href="mailto:trade@crh.com.au" style="color:var(--color-info);">trade@crh.com.au</a> — Mon–Fri 7:30am–5:00pm AEST.</div>
+              </div>
+
+              <div style="display:flex;gap:var(--spacing-4);justify-content:center;flex-wrap:wrap;">
+                <a href="index.html" class="btn btn-secondary">Return to Homepage</a>
+                <a href="products.html" class="btn btn-primary">Browse Products</a>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SAVE DRAFT BAR -->
+    <div class="save-draft-bar" id="save-draft-bar" aria-label="Application draft controls">
+      <div class="container">
+        <div style="display:flex;align-items:center;justify-content:space-between;max-width:780px;margin:0 auto;">
+          <span style="font-size:var(--font-size-sm);color:var(--color-mid);" id="draft-status">Progress auto-saved</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="save-draft-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Save Draft
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Draft Saved Toast -->
+  <div class="draft-saved-toast" id="draft-toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+    Draft saved. Your progress won't be lost.
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div><div class="footer__logo-text">CRH Australia</div><p class="footer__desc">Family-owned trade hardware supplier in Moorabbin, VIC.</p><div class="footer__meta">ABN: 12 345 678 901</div><div class="footer__badge"><span aria-hidden="true">🇦🇺</span> Australian Owned &amp; Operated</div></div>
+        <div><div class="footer__col-title">Quick Links</div><nav aria-label="Footer quick links"><ul class="footer__links" role="list"><li><a href="index.html" class="footer__link">Home</a></li><li><a href="products.html" class="footer__link">Products</a></li><li><a href="trade-application.html" class="footer__link">Trade Account</a></li><li><a href="/about" class="footer__link">About Us</a></li></ul></nav></div>
+        <div><div class="footer__col-title">Customer Service</div><nav aria-label="Footer customer service links"><ul class="footer__links" role="list"><li><a href="/faqs" class="footer__link">FAQs</a></li><li><a href="/privacy-policy" class="footer__link">Privacy Policy</a></li><li><a href="/terms-conditions" class="footer__link">Terms &amp; Conditions</a></li></ul></nav></div>
+        <div><div class="footer__col-title">Contact Us</div><address style="font-style:normal;"><div class="footer__contact-item"><a href="tel:+61395550100" class="footer__link">03 9555 0100</a></div><div class="footer__contact-item"><a href="mailto:trade@crh.com.au" class="footer__link">trade@crh.com.au</a></div></address></div>
+      </div>
+      <div class="footer__bottom"><div class="footer__bottom-inner"><p class="footer__copyright">&copy; 2026 CRH Australia Pty Ltd. All rights reserved.</p><nav class="footer__legal-links" aria-label="Legal links"><a href="/privacy-policy" class="footer__legal-link">Privacy Policy</a><a href="/terms-conditions" class="footer__legal-link">Terms &amp; Conditions</a></nav></div></div>
+    </div>
+  </footer>
+
+  <script>
+    /* ==============================================================
+       Mobile Nav
+       ============================================================== */
+    const hamburger = document.querySelector('.hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileNavClose = document.getElementById('mobile-nav-close');
+    const mobileNavOverlay = document.getElementById('mobile-nav-overlay');
+    function openMobileNav() { mobileNav.classList.add('is-open'); mobileNav.setAttribute('aria-hidden','false'); hamburger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+    function closeMobileNav() { mobileNav.classList.remove('is-open'); mobileNav.setAttribute('aria-hidden','true'); hamburger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+    if (hamburger) hamburger.addEventListener('click', openMobileNav);
+    if (mobileNavClose) mobileNavClose.addEventListener('click', closeMobileNav);
+    if (mobileNavOverlay) mobileNavOverlay.addEventListener('click', closeMobileNav);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && mobileNav.classList.contains('is-open')) closeMobileNav(); });
+
+    /* Mega menu */
+    const productNavBtn = document.getElementById('products-nav-btn');
+    const productsMegaMenu = document.getElementById('products-mega-menu');
+    if (productNavBtn && productsMegaMenu) {
+      productNavBtn.addEventListener('click', function() {
+        const isExpanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', String(!isExpanded));
+        productsMegaMenu.setAttribute('aria-hidden', String(isExpanded));
+      });
+      document.addEventListener('click', function(e) {
+        if (!productNavBtn.contains(e.target) && !productsMegaMenu.contains(e.target)) {
+          productNavBtn.setAttribute('aria-expanded','false');
+          productsMegaMenu.setAttribute('aria-hidden','true');
+        }
+      });
+    }
+
+    /* ==============================================================
+       Multi-Step Form Logic
+       ============================================================== */
+    let currentStep = 1;
+    const TOTAL_STEPS = 4;
+    const DRAFT_KEY = 'crh_trade_application_draft';
+
+    function goToStep(step) {
+      /* Hide all sections */
+      document.querySelectorAll('.step-form-section').forEach(s => s.classList.remove('active'));
+      /* Show target section */
+      const targetSection = document.getElementById('step-' + (step === 'confirmation' ? 'confirmation' : step));
+      if (targetSection) targetSection.classList.add('active');
+
+      /* Update step indicators */
+      for (let i = 1; i <= TOTAL_STEPS; i++) {
+        const indicator = document.getElementById('step-indicator-' + i);
+        if (!indicator) continue;
+        indicator.classList.remove('active', 'completed');
+        if (typeof step === 'number') {
+          if (i < step) indicator.classList.add('completed');
+          if (i === step) indicator.classList.add('active');
+          /* Update checkmarks for completed steps */
+          const num = indicator.querySelector('.step__number');
+          if (num) num.textContent = i < step ? '✓' : String(i);
+        }
+      }
+
+      if (typeof step === 'number') {
+        currentStep = step;
+        const countDisplay = document.getElementById('step-count-display');
+        const labels = ['Business Details','Contact & Delivery','Trading Terms','Review & Submit'];
+        if (countDisplay) countDisplay.textContent = `Step ${step} of ${TOTAL_STEPS}: ${labels[step-1] || ''}`;
+
+        /* Show/hide save draft bar */
+        const saveDraftBar = document.getElementById('save-draft-bar');
+        if (saveDraftBar) saveDraftBar.style.display = 'block';
+
+        /* Scroll to top of form */
+        window.scrollTo({ top: document.getElementById('progress-steps').getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' });
+      } else {
+        /* Confirmation — hide save draft bar */
+        const saveDraftBar = document.getElementById('save-draft-bar');
+        if (saveDraftBar) saveDraftBar.style.display = 'none';
+        /* Clear draft */
+        localStorage.removeItem(DRAFT_KEY);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    /* ==============================================================
+       Validation helpers
+       ============================================================== */
+    function showError(id, show) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = show ? 'flex' : 'none';
+    }
+    function setInvalid(id, invalid) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (invalid) {
+        el.classList.add('is-error');
+        el.setAttribute('aria-invalid', 'true');
+      } else {
+        el.classList.remove('is-error');
+        el.removeAttribute('aria-invalid');
+      }
+    }
+
+    function validateStep1() {
+      let valid = true;
+      const businessName = document.getElementById('business-name');
+      const abn = document.getElementById('abn');
+      const bizType = document.getElementById('business-type');
+      const years = document.getElementById('years-operation');
+
+      if (!businessName.value.trim()) { setInvalid('business-name', true); showError('business-name-error', true); valid = false; }
+      else { setInvalid('business-name', false); showError('business-name-error', false); }
+
+      const abnVal = abn.value.replace(/\s/g, '');
+      if (!abnVal || !/^\d{11}$/.test(abnVal)) { setInvalid('abn', true); showError('abn-error', true); valid = false; }
+      else { setInvalid('abn', false); showError('abn-error', false); }
+
+      if (!bizType.value) { setInvalid('business-type', true); showError('business-type-error', true); valid = false; }
+      else { setInvalid('business-type', false); showError('business-type-error', false); }
+
+      if (!years.value) { setInvalid('years-operation', true); showError('years-error', true); valid = false; }
+      else { setInvalid('years-operation', false); showError('years-error', false); }
+
+      if (!valid) {
+        const firstErr = document.getElementById('step-1').querySelector('.is-error');
+        if (firstErr) firstErr.focus();
+      }
+      return valid;
+    }
+
+    function validateStep2() {
+      let valid = true;
+      const fields = [
+        { id: 'contact-name', errId: 'contact-name-error', msg: 'Please enter your name.' },
+        { id: 'job-title', errId: 'job-title-error' },
+        { id: 'contact-phone', errId: 'phone-error' },
+        { id: 'contact-email', errId: 'email-error' },
+        { id: 'biz-street', errId: null },
+        { id: 'biz-suburb', errId: null },
+        { id: 'biz-state', errId: null },
+        { id: 'biz-postcode', errId: null },
+      ];
+      fields.forEach(f => {
+        const el = document.getElementById(f.id);
+        if (el && !el.value.trim()) {
+          setInvalid(f.id, true);
+          if (f.errId) showError(f.errId, true);
+          valid = false;
+        } else if (el) {
+          setInvalid(f.id, false);
+          if (f.errId) showError(f.errId, false);
+        }
+      });
+      if (!valid) {
+        const firstErr = document.getElementById('step-2').querySelector('.is-error');
+        if (firstErr) firstErr.focus();
+      }
+      return valid;
+    }
+
+    function populateReview() {
+      const get = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+      const getText = id => { const el = document.getElementById(id); return el && el.selectedIndex >= 0 ? el.options[el.selectedIndex].text : ''; };
+
+      document.getElementById('review-business-name').textContent = get('business-name') || '—';
+      document.getElementById('review-abn').textContent = get('abn') || '—';
+      document.getElementById('review-business-type').textContent = getText('business-type') || '—';
+      document.getElementById('review-years').textContent = getText('years-operation') || '—';
+      document.getElementById('review-website').textContent = get('website') || 'Not provided';
+      document.getElementById('review-contact-name').textContent = get('contact-name') || '—';
+      document.getElementById('review-job-title').textContent = get('job-title') || '—';
+      document.getElementById('review-phone').textContent = get('contact-phone') || '—';
+      document.getElementById('review-email').textContent = get('contact-email') || '—';
+      const addr = [get('biz-street'), get('biz-suburb'), getText('biz-state'), get('biz-postcode')].filter(Boolean).join(', ');
+      document.getElementById('review-biz-address').textContent = addr || '—';
+      document.getElementById('review-credit').textContent = getText('credit-limit') || '—';
+      document.getElementById('review-payment-terms').textContent = getText('payment-terms') || '—';
+      document.getElementById('review-hear-about').textContent = getText('hear-about') || 'Not provided';
+    }
+
+    /* ==============================================================
+       Step Navigation
+       ============================================================== */
+    document.getElementById('step1-next').addEventListener('click', function() {
+      if (validateStep1()) { saveDraft(); goToStep(2); }
+    });
+    document.getElementById('step2-back').addEventListener('click', () => goToStep(1));
+    document.getElementById('step2-next').addEventListener('click', function() {
+      if (validateStep2()) { saveDraft(); goToStep(3); }
+    });
+    document.getElementById('step3-back').addEventListener('click', () => goToStep(2));
+    document.getElementById('step3-next').addEventListener('click', function() {
+      saveDraft(); populateReview(); goToStep(4);
+    });
+    document.getElementById('step4-back').addEventListener('click', () => goToStep(3));
+
+    document.getElementById('submit-btn').addEventListener('click', function() {
+      const declaration = document.getElementById('declaration');
+      if (!declaration.checked) {
+        showError('declaration-error', true);
+        declaration.focus();
+        return;
+      }
+      showError('declaration-error', false);
+
+      this.textContent = 'Submitting…';
+      this.disabled = true;
+
+      setTimeout(() => {
+        /* Generate reference number */
+        const ref = 'CRH-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 90000) + 10000);
+        const refEl = document.getElementById('ref-number');
+        if (refEl) refEl.textContent = ref;
+        goToStep('confirmation');
+      }, 1500);
+    });
+
+    /* ==============================================================
+       Same Address Checkbox
+       ============================================================== */
+    const sameAddressCheck = document.getElementById('same-address');
+    const deliveryFields = document.getElementById('delivery-address-fields');
+    if (sameAddressCheck && deliveryFields) {
+      sameAddressCheck.addEventListener('change', function() {
+        deliveryFields.style.display = this.checked ? 'none' : 'block';
+        deliveryFields.querySelectorAll('input, select').forEach(el => {
+          el.disabled = this.checked;
+        });
+      });
+    }
+
+    /* ==============================================================
+       File Upload / Drop Zone
+       ============================================================== */
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-upload');
+    const fileList = document.getElementById('file-list');
+
+    if (dropZone && fileInput) {
+      dropZone.addEventListener('click', () => fileInput.click());
+      dropZone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+      dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+      dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+      dropZone.addEventListener('drop', e => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+        handleFiles(e.dataTransfer.files);
+      });
+      fileInput.addEventListener('change', () => handleFiles(fileInput.files));
+    }
+
+    function handleFiles(files) {
+      if (!fileList) return;
+      fileList.innerHTML = '';
+      Array.from(files).forEach(file => {
+        const item = document.createElement('div');
+        item.style.cssText = 'display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--color-light);border-radius:4px;margin-bottom:4px;font-size:0.875rem;';
+        item.innerHTML = `<span aria-hidden="true">📄</span><span>${file.name}</span><span style="color:var(--color-mid);margin-left:auto;">${(file.size/1024/1024).toFixed(2)} MB</span>`;
+        fileList.appendChild(item);
+      });
+    }
+
+    /* ==============================================================
+       localStorage Draft Save / Restore
+       ============================================================== */
+    function getFormData() {
+      const data = {};
+      const ids = ['business-name','abn','business-type','years-operation','website','contact-name','job-title','contact-phone','contact-email','biz-street','biz-suburb','biz-state','biz-postcode','del-street','del-suburb','del-state','del-postcode','credit-limit','payment-terms','hear-about'];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) data[id] = el.value;
+      });
+      data.currentStep = currentStep;
+      return data;
+    }
+
+    function restoreFormData(data) {
+      Object.entries(data).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el && id !== 'currentStep') el.value = val;
+      });
+    }
+
+    function saveDraft() {
+      try {
+        const data = getFormData();
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+        const draftStatus = document.getElementById('draft-status');
+        if (draftStatus) {
+          const now = new Date();
+          draftStatus.textContent = `Draft saved at ${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')}`;
+        }
+        showDraftToast();
+      } catch (e) {
+        /* localStorage unavailable — silently fail */
+      }
+    }
+
+    function showDraftToast() {
+      const toast = document.getElementById('draft-toast');
+      if (!toast) return;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    /* Save Draft button */
+    const saveDraftBtn = document.getElementById('save-draft-btn');
+    if (saveDraftBtn) saveDraftBtn.addEventListener('click', saveDraft);
+
+    /* Auto-save on input */
+    document.querySelectorAll('.step-form-section input, .step-form-section select').forEach(el => {
+      el.addEventListener('change', saveDraft);
+    });
+
+    /* Check for existing draft on load */
+    (function checkDraft() {
+      try {
+        const draft = localStorage.getItem(DRAFT_KEY);
+        if (draft) {
+          const data = JSON.parse(draft);
+          const hasData = Object.values(data).some(v => v && v !== '0' && v !== 'currentStep');
+          if (hasData) {
+            const banner = document.getElementById('draft-banner');
+            if (banner) banner.style.display = 'block';
+
+            const restoreBtn = document.getElementById('restore-draft-btn');
+            if (restoreBtn) {
+              restoreBtn.addEventListener('click', function() {
+                restoreFormData(data);
+                if (banner) banner.style.display = 'none';
+                goToStep(data.currentStep || 1);
+              });
+            }
+
+            const dismissBtn = document.getElementById('dismiss-draft-btn');
+            if (dismissBtn) {
+              dismissBtn.addEventListener('click', function() {
+                localStorage.removeItem(DRAFT_KEY);
+                if (banner) banner.style.display = 'none';
+              });
+            }
+          }
+        }
+      } catch (e) {
+        /* Silently fail */
+      }
+    })();
+  </script>
+</body>
+</html>

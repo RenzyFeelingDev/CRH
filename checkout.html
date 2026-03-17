@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | CRH Australia</title>
+  <meta name="description" content="Secure checkout at CRH Australia. Fast shipping Australia-wide. Pay by credit card, PayPal or bank transfer.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="layout.css">
+
+  <style>
+    /* Checkout step panels */
+    .checkout-step { display: none; }
+    .checkout-step.active { display: block; }
+
+    /* Checkout progress tabs */
+    .checkout-progress {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: var(--spacing-8);
+      border-bottom: 2px solid var(--color-border);
+      overflow-x: auto;
+    }
+    .checkout-progress__step {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-2);
+      padding: var(--spacing-3) var(--spacing-4);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-mid);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      white-space: nowrap;
+      cursor: default;
+    }
+    .checkout-progress__step.active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+      font-weight: var(--font-weight-semibold);
+    }
+    .checkout-progress__step.completed {
+      color: var(--color-success);
+    }
+    .checkout-progress__num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      flex-shrink: 0;
+    }
+
+    /* Guest gate options */
+    .gate-option {
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-6);
+      cursor: pointer;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    .gate-option:hover {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(231,26,0,0.08);
+    }
+    .gate-option.featured {
+      border-color: var(--color-primary);
+      background: rgba(231,26,0,0.02);
+    }
+    .gate-option__title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-2);
+    }
+    .gate-option__desc {
+      font-size: var(--font-size-sm);
+      color: var(--color-mid);
+      margin-bottom: var(--spacing-4);
+      line-height: var(--line-height-normal);
+    }
+    /* Payment method selection */
+    .payment-option {
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-4);
+      margin-bottom: var(--spacing-3);
+      cursor: pointer;
+      transition: border-color var(--transition-fast);
+    }
+    .payment-option.selected {
+      border-color: var(--color-primary);
+      background: rgba(231,26,0,0.02);
+    }
+    .payment-option__header {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-3);
+    }
+    .payment-option__body {
+      display: none;
+      margin-top: var(--spacing-4);
+      padding-top: var(--spacing-4);
+      border-top: 1px solid var(--color-border);
+    }
+    .payment-option.selected .payment-option__body {
+      display: block;
+    }
+    .card-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-4);
+    }
+    /* Shipping method */
+    .shipping-option {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-3);
+      padding: var(--spacing-4);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--spacing-3);
+      cursor: pointer;
+      transition: border-color var(--transition-fast);
+    }
+    .shipping-option:has(input:checked) {
+      border-color: var(--color-primary);
+      background: rgba(231,26,0,0.02);
+    }
+    /* Order confirmation */
+    .confirmation-box {
+      text-align: center;
+      padding: var(--spacing-12) var(--spacing-8);
+    }
+    .confirmation-box__icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #F0FBF4;
+      border: 3px solid var(--color-success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--spacing-6);
+      font-size: 2.5rem;
+    }
+    @media (max-width: 767px) {
+      .card-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="page-wrapper">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- TOP BAR -->
+  <div class="top-bar" role="banner">
+    <div class="container">
+      <div class="top-bar__contact">
+        <a href="tel:+61395550100" class="top-bar__link" aria-label="Call CRH Australia on 03 9555 0100">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.89 9.69a19.79 19.79 0 01-3.07-8.67A2 2 0 012.81 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 8.6a16 16 0 006.29 6.29l1-.97a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>03 9555 0100</a>
+        <a href="mailto:sales@crh.com.au" class="top-bar__link" aria-label="Email sales@crh.com.au">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>sales@crh.com.au</a>
+      </div>
+      <div class="top-bar__right">
+        <div style="display:flex;align-items:center;gap:var(--spacing-1);font-size:var(--font-size-sm);color:rgba(255,255,255,0.8);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          Secure Checkout
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER (simplified for checkout) -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header__inner">
+        <a href="index.html" class="header__logo" aria-label="CRH Australia — Home">
+          <div><span class="header__logo-text">CRH Australia</span><span class="header__logo-sub">Trade Hardware Specialists</span></div>
+        </a>
+        <!-- Simplified checkout header trust -->
+        <div style="display:flex;align-items:center;gap:var(--spacing-4);margin-left:auto;" class="main-nav">
+          <div style="display:flex;align-items:center;gap:var(--spacing-2);font-size:var(--font-size-sm);color:var(--color-mid);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            256-bit SSL Encryption
+          </div>
+          <div style="display:flex;align-items:center;gap:var(--spacing-2);font-size:var(--font-size-sm);color:var(--color-mid);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Secure Payment
+          </div>
+        </div>
+        <a href="cart.html" class="btn btn-ghost btn-sm" aria-label="Return to your shopping cart">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          Back to Cart
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================================================================
+       MAIN
+       ================================================================ -->
+  <main id="main-content">
+    <div class="checkout-layout container">
+
+      <!-- LEFT: Checkout Steps -->
+      <div>
+
+        <!-- ==========================================
+             CHECKOUT PROGRESS INDICATOR
+             ========================================== -->
+        <nav aria-label="Checkout progress" id="checkout-progress-nav">
+          <div class="checkout-progress" role="list">
+            <div class="checkout-progress__step active" id="progress-gate" role="listitem" aria-label="Step 1: Account options — current">
+              <div class="checkout-progress__num" aria-hidden="true">1</div>
+              Account
+            </div>
+            <div class="checkout-progress__step" id="progress-shipping" role="listitem" aria-label="Step 2: Shipping details — upcoming">
+              <div class="checkout-progress__num" aria-hidden="true">2</div>
+              Shipping
+            </div>
+            <div class="checkout-progress__step" id="progress-payment" role="listitem" aria-label="Step 3: Payment — upcoming">
+              <div class="checkout-progress__num" aria-hidden="true">3</div>
+              Payment
+            </div>
+            <div class="checkout-progress__step" id="progress-review" role="listitem" aria-label="Step 4: Review and place order — upcoming">
+              <div class="checkout-progress__num" aria-hidden="true">4</div>
+              Review &amp; Place Order
+            </div>
+          </div>
+        </nav>
+
+        <!-- ==========================================
+             GATE: Sign In / Guest / Create Account
+             ========================================== -->
+        <section class="checkout-step active" id="step-gate" aria-labelledby="gate-heading">
+          <h1 id="gate-heading" style="margin-bottom:var(--spacing-6);">How Would You Like to Continue?</h1>
+
+          <div class="checkout-gate" style="grid-template-columns: repeat(3, 1fr);">
+
+            <!-- Option 1: Sign In -->
+            <div class="gate-option">
+              <div class="gate-option__title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" aria-hidden="true" style="display:inline;vertical-align:-3px;margin-right:6px;"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Sign In
+              </div>
+              <p class="gate-option__desc">Already have an account? Sign in to access your saved addresses and order history.</p>
+              <form id="gate-signin-form" novalidate aria-label="Sign in at checkout">
+                <div class="form-group">
+                  <label class="form-label" for="gate-email">Email <span class="required" aria-hidden="true">*</span></label>
+                  <input type="email" id="gate-email" class="form-control" autocomplete="email" required aria-required="true" placeholder="your@email.com.au">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="gate-password">Password <span class="required" aria-hidden="true">*</span></label>
+                  <div class="password-wrapper">
+                    <input type="password" id="gate-password" class="form-control" autocomplete="current-password" required aria-required="true">
+                    <button type="button" class="password-toggle" id="gate-pw-toggle" aria-label="Show password" aria-pressed="false">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Sign In &amp; Continue</button>
+                <div style="text-align:center;margin-top:var(--spacing-2);">
+                  <a href="/forgot-password" style="font-size:var(--font-size-sm);color:var(--color-primary);">Forgot password?</a>
+                </div>
+              </form>
+            </div>
+
+            <!-- Option 2: Continue as Guest (FEATURED — equal weight, not hidden) -->
+            <div class="gate-option featured" id="guest-option">
+              <div class="gate-option__title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" aria-hidden="true" style="display:inline;vertical-align:-3px;margin-right:6px;"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                Continue as Guest
+              </div>
+              <p class="gate-option__desc">No account required. Shop quickly without creating an account. You can optionally create one after checkout.</p>
+              <div style="margin-bottom:var(--spacing-4);">
+                <div style="display:flex;align-items:center;gap:var(--spacing-2);font-size:var(--font-size-xs);color:var(--color-success);margin-bottom:var(--spacing-1);">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  No registration needed
+                </div>
+                <div style="display:flex;align-items:center;gap:var(--spacing-2);font-size:var(--font-size-xs);color:var(--color-success);margin-bottom:var(--spacing-1);">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  Order confirmation emailed to you
+                </div>
+                <div style="display:flex;align-items:center;gap:var(--spacing-2);font-size:var(--font-size-xs);color:var(--color-success);">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  Fast &amp; secure checkout
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-full btn-lg" id="guest-checkout-btn">
+                Continue as Guest
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+
+            <!-- Option 3: Create Account -->
+            <div class="gate-option">
+              <div class="gate-option__title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" aria-hidden="true" style="display:inline;vertical-align:-3px;margin-right:6px;"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                Create Account
+              </div>
+              <p class="gate-option__desc">Create a free account for faster checkout next time, order tracking and reorder history.</p>
+              <ul style="list-style:none;margin-bottom:var(--spacing-4);">
+                <li style="display:flex;align-items:center;gap:var(--spacing-2);font-size:var(--font-size-xs);color:var(--color-mid);margin-bottom:var(--spacing-1);">
+                  <span aria-hidden="true">✓</span> Save multiple delivery addresses
+                </li>
+                <li style="display:flex;align-items:center;gap:var(--spacing-2);font-size:var(--font-size-xs);color:var(--color-mid);margin-bottom:var(--spacing-1);">
+                  <span aria-hidden="true">✓</span> View order history &amp; reorder
+                </li>
+                <li style="display:flex;align-items:center;gap:var(--spacing-2);font-size:var(--font-size-xs);color:var(--color-mid);">
+                  <span aria-hidden="true">✓</span> Faster checkout every time
+                </li>
+              </ul>
+              <a href="/register" class="btn btn-secondary btn-full">Create Free Account</a>
+              <div style="margin-top:var(--spacing-3);text-align:center;font-size:var(--font-size-xs);color:var(--color-mid);">
+                After creating an account, <a href="trade-application.html" style="color:var(--color-primary);">apply for trade pricing →</a>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==========================================
+             STEP 2: SHIPPING DETAILS
+             ========================================== -->
+        <section class="checkout-step" id="step-shipping" aria-labelledby="shipping-heading">
+          <h2 id="shipping-heading" style="margin-bottom:var(--spacing-6);">Shipping Details</h2>
+
+          <div id="guest-email-field" style="margin-bottom:var(--spacing-4);padding:var(--spacing-4);background:var(--color-light);border-radius:var(--radius-md);border:1px solid var(--color-border);">
+            <p style="font-size:var(--font-size-sm);color:var(--color-mid);margin-bottom:var(--spacing-3);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:inline;vertical-align:-1px;margin-right:4px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Your order confirmation will be emailed to:
+            </p>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="guest-email">Email Address <span class="required" aria-hidden="true">*</span></label>
+              <input type="email" id="guest-email" class="form-control" autocomplete="email" required aria-required="true" aria-describedby="guest-email-error" placeholder="your@email.com.au">
+              <div class="form-error" id="guest-email-error" role="alert" style="display:none;">Please enter a valid email address.</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="ship-firstname">First Name <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="ship-firstname" class="form-control" autocomplete="given-name" required aria-required="true" aria-describedby="ship-firstname-error">
+              <div class="form-error" id="ship-firstname-error" role="alert" style="display:none;">Please enter your first name.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ship-lastname">Last Name <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="ship-lastname" class="form-control" autocomplete="family-name" required aria-required="true" aria-describedby="ship-lastname-error">
+              <div class="form-error" id="ship-lastname-error" role="alert" style="display:none;">Please enter your last name.</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="ship-company">Company / Business Name <span style="font-weight:normal;color:var(--color-mid);">(optional)</span></label>
+            <input type="text" id="ship-company" class="form-control" autocomplete="organization">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="ship-street">Street Address <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="ship-street" class="form-control" autocomplete="address-line1" required aria-required="true" aria-describedby="ship-street-error" placeholder="Street number and name">
+            <div class="form-error" id="ship-street-error" role="alert" style="display:none;">Please enter your street address.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ship-apt">Unit / Apartment <span style="font-weight:normal;color:var(--color-mid);">(optional)</span></label>
+            <input type="text" id="ship-apt" class="form-control" autocomplete="address-line2" placeholder="e.g. Unit 4">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="ship-suburb">Suburb <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="ship-suburb" class="form-control" autocomplete="address-level2" required aria-required="true" aria-describedby="ship-suburb-error">
+              <div class="form-error" id="ship-suburb-error" role="alert" style="display:none;">Please enter your suburb.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ship-state">State <span class="required" aria-hidden="true">*</span></label>
+              <select id="ship-state" class="form-control" autocomplete="address-level1" required aria-required="true" aria-describedby="ship-state-error">
+                <option value="" disabled selected>Select state</option>
+                <option value="VIC">Victoria (VIC)</option>
+                <option value="NSW">New South Wales (NSW)</option>
+                <option value="QLD">Queensland (QLD)</option>
+                <option value="SA">South Australia (SA)</option>
+                <option value="WA">Western Australia (WA)</option>
+                <option value="TAS">Tasmania (TAS)</option>
+                <option value="ACT">Australian Capital Territory (ACT)</option>
+                <option value="NT">Northern Territory (NT)</option>
+              </select>
+              <div class="form-error" id="ship-state-error" role="alert" style="display:none;">Please select your state.</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="ship-postcode">Postcode <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="ship-postcode" class="form-control" autocomplete="postal-code" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required aria-required="true" aria-describedby="ship-postcode-error">
+              <div class="form-error" id="ship-postcode-error" role="alert" style="display:none;">Please enter a valid 4-digit postcode.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ship-phone">Phone Number <span class="required" aria-hidden="true">*</span></label>
+              <input type="tel" id="ship-phone" class="form-control" autocomplete="tel" required aria-required="true" aria-describedby="ship-phone-error" placeholder="e.g. 0400 000 000">
+              <div class="form-error" id="ship-phone-error" role="alert" style="display:none;">Please enter a contact phone number.</div>
+            </div>
+          </div>
+
+          <fieldset style="border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--spacing-4);margin-bottom:var(--spacing-6);">
+            <legend style="font-weight:var(--font-weight-semibold);font-size:var(--font-size-sm);padding:0 var(--spacing-2);">Shipping Method</legend>
+            <div style="margin-top:var(--spacing-3);">
+              <label class="shipping-option" for="ship-standard">
+                <input type="radio" id="ship-standard" name="shipping-method" value="standard" checked class="form-check-input">
+                <div style="flex:1;">
+                  <div style="font-weight:var(--font-weight-semibold);">Standard Shipping</div>
+                  <div style="font-size:var(--font-size-sm);color:var(--color-mid);">3–5 business days Australia-wide</div>
+                </div>
+                <div style="font-weight:var(--font-weight-semibold);">$12.95</div>
+              </label>
+              <label class="shipping-option" for="ship-express">
+                <input type="radio" id="ship-express" name="shipping-method" value="express" class="form-check-input">
+                <div style="flex:1;">
+                  <div style="font-weight:var(--font-weight-semibold);">Express Shipping</div>
+                  <div style="font-size:var(--font-size-sm);color:var(--color-mid);">1–2 business days (order before 2pm AEST)</div>
+                </div>
+                <div style="font-weight:var(--font-weight-semibold);">$22.95</div>
+              </label>
+              <label class="shipping-option" for="ship-click-collect">
+                <input type="radio" id="ship-click-collect" name="shipping-method" value="click-collect" class="form-check-input">
+                <div style="flex:1;">
+                  <div style="font-weight:var(--font-weight-semibold);">Click &amp; Collect</div>
+                  <div style="font-size:var(--font-size-sm);color:var(--color-mid);">Collect from 123 South Road, Moorabbin VIC 3189</div>
+                </div>
+                <div style="font-weight:var(--font-weight-semibold);color:var(--color-success);">FREE</div>
+              </label>
+            </div>
+          </fieldset>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <button type="button" class="btn btn-ghost" onclick="goCheckoutStep('gate')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+              Back
+            </button>
+            <button type="button" class="btn btn-primary" id="shipping-continue">
+              Continue to Payment
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             STEP 3: PAYMENT
+             ========================================== -->
+        <section class="checkout-step" id="step-payment" aria-labelledby="payment-heading">
+          <h2 id="payment-heading" style="margin-bottom:var(--spacing-6);">Payment</h2>
+
+          <div class="alert alert-success" style="margin-bottom:var(--spacing-6);" role="status">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            Your payment details are encrypted and secure. CRH Australia uses 256-bit SSL encryption.
+          </div>
+
+          <!-- Credit/Debit Card -->
+          <div class="payment-option selected" id="pay-card-option">
+            <div class="payment-option__header">
+              <input type="radio" name="payment-method" id="pay-card" value="card" checked class="form-check-input" aria-controls="pay-card-fields">
+              <label for="pay-card" style="font-weight:var(--font-weight-semibold);cursor:pointer;flex:1;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:inline;vertical-align:-3px;margin-right:6px;"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                Credit / Debit Card
+              </label>
+              <div class="payment-icons">
+                <div class="payment-icon" aria-label="Visa">VISA</div>
+                <div class="payment-icon" aria-label="Mastercard">MC</div>
+                <div class="payment-icon" aria-label="AMEX">AMEX</div>
+              </div>
+            </div>
+            <div class="payment-option__body" id="pay-card-fields">
+              <div class="form-group">
+                <label class="form-label" for="card-number">Card Number <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="card-number" class="form-control" autocomplete="cc-number" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" aria-required="true">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="card-name">Name on Card <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="card-name" class="form-control" autocomplete="cc-name" placeholder="As shown on card" aria-required="true">
+              </div>
+              <div class="card-row">
+                <div class="form-group">
+                  <label class="form-label" for="card-expiry">Expiry Date <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="card-expiry" class="form-control" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7" aria-required="true">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="card-cvv">
+                    CVV / Security Code <span class="required" aria-hidden="true">*</span>
+                    <button type="button" style="background:none;border:none;cursor:pointer;color:var(--color-primary);font-size:var(--font-size-xs);margin-left:var(--spacing-1);" aria-label="What is a CVV security code?">(?)</button>
+                  </label>
+                  <input type="text" id="card-cvv" class="form-control" autocomplete="cc-csc" inputmode="numeric" maxlength="4" placeholder="3 or 4 digits" aria-required="true">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PayPal -->
+          <div class="payment-option" id="pay-paypal-option">
+            <div class="payment-option__header">
+              <input type="radio" name="payment-method" id="pay-paypal" value="paypal" class="form-check-input" aria-controls="pay-paypal-body">
+              <label for="pay-paypal" style="font-weight:var(--font-weight-semibold);cursor:pointer;flex:1;">
+                <span aria-hidden="true" style="font-size:1.2rem;margin-right:6px;">P</span>
+                PayPal
+              </label>
+              <div class="payment-icon" aria-label="PayPal">PayPal</div>
+            </div>
+            <div class="payment-option__body" id="pay-paypal-body">
+              <p style="font-size:var(--font-size-sm);color:var(--color-mid);">You will be redirected to PayPal to complete your payment securely. You do not need a PayPal account — you can pay by card through PayPal's guest checkout.</p>
+            </div>
+          </div>
+
+          <!-- Bank Transfer -->
+          <div class="payment-option" id="pay-bank-option">
+            <div class="payment-option__header">
+              <input type="radio" name="payment-method" id="pay-bank" value="bank-transfer" class="form-check-input" aria-controls="pay-bank-body">
+              <label for="pay-bank" style="font-weight:var(--font-weight-semibold);cursor:pointer;flex:1;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:inline;vertical-align:-3px;margin-right:6px;"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                Bank Transfer
+              </label>
+              <span class="badge badge-trade">Trade Accounts</span>
+            </div>
+            <div class="payment-option__body" id="pay-bank-body">
+              <p style="font-size:var(--font-size-sm);color:var(--color-mid);">Bank transfer is available for approved trade account holders. Your order will be held until payment is received. Bank details will be provided in your order confirmation email.</p>
+              <div style="margin-top:var(--spacing-3);padding:var(--spacing-3);background:var(--color-light);border-radius:var(--radius-sm);font-size:var(--font-size-sm);">
+                <div><strong>Account Name:</strong> CRH Australia Pty Ltd</div>
+                <div><strong>BSB:</strong> 012-345</div>
+                <div><strong>Account Number:</strong> 123 456 789</div>
+                <div style="margin-top:var(--spacing-2);color:var(--color-warning);"><strong>Reference:</strong> Use your order number as payment reference</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:var(--spacing-6);">
+            <button type="button" class="btn btn-ghost" onclick="goCheckoutStep('shipping')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+              Back
+            </button>
+            <button type="button" class="btn btn-primary" id="payment-continue">
+              Review Order
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             STEP 4: REVIEW & PLACE ORDER
+             ========================================== -->
+        <section class="checkout-step" id="step-review" aria-labelledby="review-heading">
+          <h2 id="review-heading" style="margin-bottom:var(--spacing-6);">Review Your Order</h2>
+
+          <!-- Shipping address review -->
+          <div class="card" style="margin-bottom:var(--spacing-4);">
+            <div class="card-header" style="display:flex;justify-content:space-between;">
+              <span>Delivery Address</span>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="goCheckoutStep('shipping')" aria-label="Edit delivery address">Edit</button>
+            </div>
+            <div class="card-body" style="font-size:var(--font-size-sm);" id="review-address-display">
+              —
+            </div>
+          </div>
+
+          <!-- Payment method review -->
+          <div class="card" style="margin-bottom:var(--spacing-4);">
+            <div class="card-header" style="display:flex;justify-content:space-between;">
+              <span>Payment Method</span>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="goCheckoutStep('payment')" aria-label="Edit payment method">Edit</button>
+            </div>
+            <div class="card-body" style="font-size:var(--font-size-sm);" id="review-payment-display">
+              —
+            </div>
+          </div>
+
+          <!-- Order items review -->
+          <div class="card" style="margin-bottom:var(--spacing-4);">
+            <div class="card-header">Order Items</div>
+            <div class="card-body" style="padding:0;">
+              <table style="width:100%;font-size:var(--font-size-sm);">
+                <thead><tr><th style="padding:var(--spacing-3) var(--spacing-4);text-align:left;border-bottom:1px solid var(--color-border);">Product</th><th style="padding:var(--spacing-3) var(--spacing-4);text-align:right;border-bottom:1px solid var(--color-border);">Total</th></tr></thead>
+                <tbody>
+                  <tr><td style="padding:var(--spacing-3) var(--spacing-4);">Coach Screw M10 x 50mm ZP (CSZ1050) × 10</td><td style="padding:var(--spacing-3) var(--spacing-4);text-align:right;">$48.50</td></tr>
+                  <tr><td style="padding:var(--spacing-3) var(--spacing-4);">Hex Bolt M12 x 40mm ZP (HBM1240) × 50</td><td style="padding:var(--spacing-3) var(--spacing-4);text-align:right;">$60.00</td></tr>
+                  <tr><td style="padding:var(--spacing-3) var(--spacing-4);">Hex Nut &amp; Flat Washer M10 ZP (NWM10ZP) × 100</td><td style="padding:var(--spacing-3) var(--spacing-4);text-align:right;">$45.00</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Terms acceptance -->
+          <div class="form-group">
+            <label class="form-check" for="accept-terms">
+              <input type="checkbox" id="accept-terms" name="acceptTerms" class="form-check-input" required aria-required="true" aria-describedby="terms-error">
+              <span class="form-check-label">
+                I agree to CRH Australia's <a href="/terms-conditions" style="color:var(--color-primary);" target="_blank" rel="noopener">Terms &amp; Conditions</a>
+                and <a href="/privacy-policy" style="color:var(--color-primary);" target="_blank" rel="noopener">Privacy Policy</a>.
+              </span>
+            </label>
+            <div class="form-error" id="terms-error" role="alert" style="display:none;">You must accept the terms and conditions to place your order.</div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:var(--spacing-4);">
+            <button type="button" class="btn btn-ghost" onclick="goCheckoutStep('payment')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+              Back
+            </button>
+            <button type="button" class="btn btn-primary btn-lg" id="place-order-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              Place Order — $181.80 inc GST
+            </button>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             ORDER CONFIRMATION
+             ========================================== -->
+        <section class="checkout-step" id="step-confirmation" aria-labelledby="order-confirm-heading">
+          <div class="confirmation-box">
+            <div class="confirmation-box__icon" aria-hidden="true">✓</div>
+            <h1 id="order-confirm-heading">Order Confirmed!</h1>
+            <p style="font-size:var(--font-size-md);color:var(--color-mid);margin-bottom:var(--spacing-4);">
+              Thank you for your order. A confirmation has been sent to your email address.
+            </p>
+            <div class="card" style="text-align:left;margin-bottom:var(--spacing-6);">
+              <div class="card-body">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-4);font-size:var(--font-size-sm);">
+                  <div>
+                    <div style="color:var(--color-mid);font-size:var(--font-size-xs);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:var(--spacing-1);">Order Number</div>
+                    <strong id="confirm-order-number" style="font-size:var(--font-size-md);">—</strong>
+                  </div>
+                  <div>
+                    <div style="color:var(--color-mid);font-size:var(--font-size-xs);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:var(--spacing-1);">Estimated Dispatch</div>
+                    <strong>Same business day</strong>
+                  </div>
+                  <div>
+                    <div style="color:var(--color-mid);font-size:var(--font-size-xs);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:var(--spacing-1);">Order Total</div>
+                    <strong>$181.80 inc GST</strong>
+                  </div>
+                  <div>
+                    <div style="color:var(--color-mid);font-size:var(--font-size-xs);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:var(--spacing-1);">Payment</div>
+                    <strong id="confirm-payment-method">—</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:var(--spacing-4);justify-content:center;flex-wrap:wrap;">
+              <a href="/track-order" class="btn btn-secondary">Track Your Order</a>
+              <a href="products.html" class="btn btn-primary">Continue Shopping</a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT: Order Summary (sticky) -->
+      <aside aria-label="Order summary" style="display:var(--summary-display, block);">
+        <div class="order-summary" id="checkout-summary">
+          <div class="order-summary__header">Your Order</div>
+          <div class="order-summary__body">
+            <!-- Items summary -->
+            <div style="margin-bottom:var(--spacing-4);">
+              <div style="font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold);margin-bottom:var(--spacing-3);">3 items</div>
+              <div style="display:flex;justify-content:space-between;font-size:var(--font-size-xs);color:var(--color-mid);margin-bottom:var(--spacing-2);">
+                <span>Coach Screw M10 x 50mm × 10</span>
+                <span>$48.50</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:var(--font-size-xs);color:var(--color-mid);margin-bottom:var(--spacing-2);">
+                <span>Hex Bolt M12 x 40mm × 50</span>
+                <span>$60.00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:var(--font-size-xs);color:var(--color-mid);">
+                <span>Hex Nut &amp; Washer M10 × 100</span>
+                <span>$45.00</span>
+              </div>
+            </div>
+            <hr>
+            <div class="summary-line" style="margin-top:var(--spacing-3);">
+              <span>Subtotal (ex GST)</span>
+              <span>$153.50</span>
+            </div>
+            <div class="summary-line">
+              <span>GST (10%)</span>
+              <span>$15.35</span>
+            </div>
+            <div class="summary-line" id="checkout-shipping-line">
+              <span>Shipping</span>
+              <span id="checkout-shipping-cost">$12.95</span>
+            </div>
+            <div class="summary-line summary-line--total">
+              <span>Total (inc GST)</span>
+              <span id="checkout-total">$181.80</span>
+            </div>
+            <div style="margin-top:var(--spacing-4);display:flex;align-items:center;gap:var(--spacing-2);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              <span style="font-size:var(--font-size-xs);color:var(--color-mid);">Secure SSL encrypted checkout</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- FOOTER (minimal) -->
+  <footer style="background:var(--color-dark);padding:var(--spacing-4) 0;margin-top:var(--spacing-12);">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--spacing-3);">
+        <p style="font-size:var(--font-size-xs);color:rgba(255,255,255,0.5);">&copy; 2026 CRH Australia Pty Ltd. All rights reserved.</p>
+        <nav aria-label="Footer links" style="display:flex;gap:var(--spacing-4);">
+          <a href="/privacy-policy" style="font-size:var(--font-size-xs);color:rgba(255,255,255,0.5);text-decoration:none;">Privacy Policy</a>
+          <a href="/terms-conditions" style="font-size:var(--font-size-xs);color:rgba(255,255,255,0.5);text-decoration:none;">Terms &amp; Conditions</a>
+          <a href="/contact" style="font-size:var(--font-size-xs);color:rgba(255,255,255,0.5);text-decoration:none;">Contact Us</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ==============================================================
+       Checkout Step Navigation
+       ============================================================== */
+    const steps = ['gate', 'shipping', 'payment', 'review', 'confirmation'];
+    const progressMap = {
+      gate: 'progress-gate',
+      shipping: 'progress-shipping',
+      payment: 'progress-payment',
+      review: 'progress-review',
+      confirmation: null
+    };
+
+    function goCheckoutStep(step) {
+      /* Hide all steps */
+      document.querySelectorAll('.checkout-step').forEach(s => s.classList.remove('active'));
+      /* Show target */
+      const targetEl = document.getElementById('step-' + step);
+      if (targetEl) targetEl.classList.add('active');
+
+      /* Update progress bar */
+      Object.entries(progressMap).forEach(([s, progId]) => {
+        if (!progId) return;
+        const el = document.getElementById(progId);
+        if (!el) return;
+        el.classList.remove('active', 'completed');
+        const currentIdx = steps.indexOf(step);
+        const sIdx = steps.indexOf(s);
+        if (sIdx < currentIdx) el.classList.add('completed');
+        if (s === step) el.classList.add('active');
+        const num = el.querySelector('.checkout-progress__num');
+        if (num) num.textContent = sIdx < currentIdx ? '✓' : String(sIdx + 1);
+      });
+
+      /* Hide/show summary panel on confirmation */
+      const summary = document.getElementById('checkout-summary');
+      const progressNav = document.getElementById('checkout-progress-nav');
+      if (step === 'confirmation') {
+        if (summary) summary.style.display = 'none';
+        if (progressNav) progressNav.style.display = 'none';
+      } else {
+        if (summary) summary.style.display = 'block';
+        if (progressNav) progressNav.style.display = 'block';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ==============================================================
+       Gate — Sign In form (demo)
+       ============================================================== */
+    const gateSigninForm = document.getElementById('gate-signin-form');
+    if (gateSigninForm) {
+      gateSigninForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        goCheckoutStep('shipping');
+      });
+    }
+
+    /* Guest checkout button */
+    const guestBtn = document.getElementById('guest-checkout-btn');
+    if (guestBtn) {
+      guestBtn.addEventListener('click', function() {
+        goCheckoutStep('shipping');
+      });
+    }
+
+    /* ==============================================================
+       Shipping form validation + continue
+       ============================================================== */
+    function validateShipping() {
+      const required = ['guest-email','ship-firstname','ship-lastname','ship-street','ship-suburb','ship-state','ship-postcode','ship-phone'];
+      let valid = true;
+      required.forEach(id => {
+        const el = document.getElementById(id);
+        const errEl = document.getElementById(id + '-error');
+        if (!el) return;
+        if (!el.value.trim()) {
+          el.classList.add('is-error');
+          el.setAttribute('aria-invalid','true');
+          if (errEl) errEl.style.display = 'flex';
+          valid = false;
+        } else {
+          el.classList.remove('is-error');
+          el.removeAttribute('aria-invalid');
+          if (errEl) errEl.style.display = 'none';
+        }
+      });
+      if (!valid) {
+        const firstErr = document.getElementById('step-shipping').querySelector('.is-error');
+        if (firstErr) firstErr.focus();
+      }
+      return valid;
+    }
+
+    document.getElementById('shipping-continue').addEventListener('click', function() {
+      if (validateShipping()) {
+        /* Update review address display */
+        const fn = document.getElementById('ship-firstname').value;
+        const ln = document.getElementById('ship-lastname').value;
+        const street = document.getElementById('ship-street').value;
+        const suburb = document.getElementById('ship-suburb').value;
+        const state = document.getElementById('ship-state').value;
+        const postcode = document.getElementById('ship-postcode').value;
+        const reviewAddr = document.getElementById('review-address-display');
+        if (reviewAddr) reviewAddr.innerHTML = `${fn} ${ln}<br>${street}<br>${suburb} ${state} ${postcode}`;
+
+        /* Shipping cost update */
+        const method = document.querySelector('input[name="shipping-method"]:checked');
+        const costEl = document.getElementById('checkout-shipping-cost');
+        const totalEl = document.getElementById('checkout-total');
+        if (method && costEl) {
+          const costs = { standard: 12.95, express: 22.95, 'click-collect': 0 };
+          const shippingCost = costs[method.value] || 12.95;
+          costEl.textContent = shippingCost === 0 ? 'FREE' : '$' + shippingCost.toFixed(2);
+          if (totalEl) totalEl.textContent = '$' + (153.50 + 15.35 + shippingCost).toFixed(2) + ' inc GST';
+        }
+
+        goCheckoutStep('payment');
+      }
+    });
+
+    /* ==============================================================
+       Payment method toggle
+       ============================================================== */
+    document.querySelectorAll('input[name="payment-method"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('selected'));
+        const parentOpt = this.closest('.payment-option');
+        if (parentOpt) parentOpt.classList.add('selected');
+      });
+    });
+
+    document.getElementById('payment-continue').addEventListener('click', function() {
+      const selectedMethod = document.querySelector('input[name="payment-method"]:checked');
+      const reviewPayment = document.getElementById('review-payment-display');
+      if (reviewPayment && selectedMethod) {
+        const labels = { card: 'Credit / Debit Card', paypal: 'PayPal', 'bank-transfer': 'Bank Transfer' };
+        reviewPayment.textContent = labels[selectedMethod.value] || selectedMethod.value;
+      }
+      goCheckoutStep('review');
+    });
+
+    /* ==============================================================
+       Place Order
+       ============================================================== */
+    document.getElementById('place-order-btn').addEventListener('click', function() {
+      const terms = document.getElementById('accept-terms');
+      if (!terms.checked) {
+        document.getElementById('terms-error').style.display = 'flex';
+        terms.focus();
+        return;
+      }
+      document.getElementById('terms-error').style.display = 'none';
+
+      this.textContent = 'Processing…';
+      this.disabled = true;
+
+      setTimeout(() => {
+        const orderNum = 'ORD-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 90000) + 10000);
+        const confirmOrderNum = document.getElementById('confirm-order-number');
+        if (confirmOrderNum) confirmOrderNum.textContent = orderNum;
+
+        const selectedMethod = document.querySelector('input[name="payment-method"]:checked');
+        const confirmPayment = document.getElementById('confirm-payment-method');
+        if (confirmPayment && selectedMethod) {
+          const labels = { card: 'Credit / Debit Card', paypal: 'PayPal', 'bank-transfer': 'Bank Transfer' };
+          confirmPayment.textContent = labels[selectedMethod.value] || selectedMethod.value;
+        }
+        goCheckoutStep('confirmation');
+      }, 1500);
+    });
+
+    /* ==============================================================
+       Password toggle (sign in form)
+       ============================================================== */
+    const gwPwToggle = document.getElementById('gate-pw-toggle');
+    const gwPwInput = document.getElementById('gate-password');
+    if (gwPwToggle && gwPwInput) {
+      gwPwToggle.addEventListener('click', function() {
+        const isShown = gwPwInput.type === 'text';
+        gwPwInput.type = isShown ? 'password' : 'text';
+        this.setAttribute('aria-label', isShown ? 'Show password' : 'Hide password');
+        this.setAttribute('aria-pressed', String(!isShown));
+      });
+    }
+
+    /* ==============================================================
+       Shipping method — update totals
+       ============================================================== */
+    document.querySelectorAll('input[name="shipping-method"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        const costs = { standard: 12.95, express: 22.95, 'click-collect': 0 };
+        const cost = costs[this.value] || 0;
+        const costEl = document.getElementById('checkout-shipping-cost');
+        const totalEl = document.getElementById('checkout-total');
+        if (costEl) costEl.textContent = cost === 0 ? 'FREE' : '$' + cost.toFixed(2);
+        if (totalEl) totalEl.textContent = '$' + (153.50 + 15.35 + cost).toFixed(2) + ' inc GST';
+      });
+    });
+  </script>
+</body>
+</html>

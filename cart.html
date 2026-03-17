@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | CRH Australia</title>
+  <meta name="description" content="Review your CRH Australia shopping cart. Check items, update quantities and proceed to secure checkout.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="layout.css">
+
+  <style>
+    .cart-trust-badges {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--spacing-3);
+      margin-bottom: var(--spacing-4);
+    }
+    .cart-trust-badge {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-2);
+      padding: var(--spacing-3);
+      background: var(--color-light);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-dark);
+    }
+    .cart-trust-badge svg {
+      color: var(--color-primary);
+      flex-shrink: 0;
+    }
+    @media (max-width: 767px) {
+      .cart-trust-badges {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 480px) {
+      .cart-trust-badges {
+        grid-template-columns: 1fr;
+      }
+    }
+    .empty-cart {
+      text-align: center;
+      padding: var(--spacing-16) var(--spacing-8);
+    }
+    .empty-cart-icon {
+      font-size: 4rem;
+      margin-bottom: var(--spacing-4);
+    }
+    .remove-btn {
+      color: var(--color-error);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: var(--spacing-1);
+      border-radius: var(--radius-sm);
+      transition: background-color var(--transition-fast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .remove-btn:hover {
+      background-color: rgba(192, 57, 43, 0.1);
+    }
+    @media (max-width: 767px) {
+      .cart-table thead { display: none; }
+      .cart-table tbody, .cart-table tr, .cart-table td { display: block; width: 100%; }
+      .cart-table tr { border-bottom: 1px solid var(--color-border); padding-bottom: var(--spacing-4); margin-bottom: var(--spacing-4); }
+      .cart-table td { border-bottom: none; padding: var(--spacing-2) var(--spacing-4); }
+      .cart-table td[data-label]::before { content: attr(data-label) ': '; font-weight: var(--font-weight-semibold); font-size: var(--font-size-xs); color: var(--color-mid); }
+    }
+  </style>
+</head>
+<body class="page-wrapper">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- TOP BAR -->
+  <div class="top-bar" role="banner">
+    <div class="container">
+      <div class="top-bar__contact">
+        <a href="tel:+61395550100" class="top-bar__link" aria-label="Call CRH Australia on 03 9555 0100">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.89 9.69a19.79 19.79 0 01-3.07-8.67A2 2 0 012.81 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 8.6a16 16 0 006.29 6.29l1-.97a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>03 9555 0100</a>
+        <a href="mailto:sales@crh.com.au" class="top-bar__link" aria-label="Email sales@crh.com.au">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>sales@crh.com.au</a>
+      </div>
+      <div class="top-bar__right"><a href="/track-order" class="top-bar__link" aria-label="Track your order">Track My Order</a></div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header__inner">
+        <a href="index.html" class="header__logo" aria-label="CRH Australia — Home">
+          <div><span class="header__logo-text">CRH Australia</span><span class="header__logo-sub">Trade Hardware Specialists</span></div>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <ul class="main-nav__list" role="list">
+            <li class="main-nav__item"><a href="index.html" class="main-nav__link">Home</a></li>
+            <li class="main-nav__item">
+              <button class="main-nav__link" aria-haspopup="true" aria-expanded="false" aria-controls="products-mega-menu" id="products-nav-btn">Products <svg class="nav-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+              <div class="mega-menu" id="products-mega-menu" aria-hidden="true" role="region" aria-label="Product categories">
+                <div class="mega-menu__grid">
+                  <a href="/products/fasteners" class="mega-menu__item"><span class="mega-menu__icon" aria-hidden="true">🔩</span><div><div class="mega-menu__name">Fasteners</div></div></a>
+                  <a href="/products/coolroom-hardware" class="mega-menu__item"><span class="mega-menu__icon" aria-hidden="true">❄️</span><div><div class="mega-menu__name">Coolroom Hardware</div></div></a>
+                  <a href="/products/refrigeration-components" class="mega-menu__item"><span class="mega-menu__icon" aria-hidden="true">🔧</span><div><div class="mega-menu__name">Refrigeration Components</div></div></a>
+                </div>
+                <div class="mega-menu__footer"><a href="products.html" class="btn btn-primary btn-sm">Browse All Products</a></div>
+              </div>
+            </li>
+            <li class="main-nav__item"><a href="trade-application.html" class="main-nav__link">Trade Account</a></li>
+            <li class="main-nav__item"><a href="/catalogues" class="main-nav__link">Catalogues</a></li>
+            <li class="main-nav__item"><a href="/about" class="main-nav__link">About</a></li>
+            <li class="main-nav__item"><a href="/contact" class="main-nav__link">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header__ctas">
+          <a href="login.html" class="btn btn-secondary btn-sm">Trade Login</a>
+          <a href="products.html" class="btn btn-primary btn-sm">Shop Now</a>
+        </div>
+        <button class="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="hamburger__bar"></span><span class="hamburger__bar"></span><span class="hamburger__bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-nav__overlay" id="mobile-nav-overlay"></div>
+    <div class="mobile-nav__drawer">
+      <div class="mobile-nav__header"><span class="header__logo-text">CRH Australia</span><button class="mobile-nav__close" id="mobile-nav-close" aria-label="Close navigation menu">✕</button></div>
+      <div class="mobile-nav__links">
+        <a href="index.html" class="mobile-nav__link">Home</a>
+        <a href="products.html" class="mobile-nav__link">Products</a>
+        <a href="trade-application.html" class="mobile-nav__link">Trade Account</a>
+        <a href="/about" class="mobile-nav__link">About</a>
+        <a href="/contact" class="mobile-nav__link">Contact</a>
+      </div>
+      <div class="mobile-nav__ctas">
+        <a href="login.html" class="btn btn-secondary btn-full">Trade Login</a>
+        <a href="products.html" class="btn btn-primary btn-full">Shop Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================================================================
+       MAIN
+       ================================================================ -->
+  <main id="main-content">
+    <div class="page-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb__item"><a href="index.html" class="breadcrumb__link">Home</a></li>
+            <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">Your Cart</span></li>
+          </ol>
+        </nav>
+        <h1>Your Cart</h1>
+        <p class="text-mid" id="cart-item-count">3 items in your cart</p>
+      </div>
+    </div>
+
+    <div class="page-content">
+      <div class="container">
+
+        <!-- GST Toggle (above cart) -->
+        <div style="display:flex;align-items:center;justify-content:flex-end;margin-bottom:var(--spacing-4);">
+          <div class="gst-toggle">
+            <span id="gst-ex-label" style="font-weight:var(--font-weight-semibold);color:var(--color-dark);">ex GST</span>
+            <label class="toggle-switch" aria-label="Show prices including GST">
+              <input type="checkbox" id="gst-toggle" role="switch" aria-checked="false">
+              <span class="toggle-slider"></span>
+            </label>
+            <span id="gst-inc-label">inc GST</span>
+          </div>
+        </div>
+
+        <div class="cart-layout">
+
+          <!-- ============================================================
+               LEFT: Cart Items
+               ============================================================ -->
+          <div>
+            <div id="cart-container">
+              <table class="cart-table" aria-label="Shopping cart items">
+                <thead>
+                  <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">SKU</th>
+                    <th scope="col">Unit Price</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Line Total</th>
+                    <th scope="col"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="cart-items-body">
+
+                  <!-- Cart Item 1 -->
+                  <tr id="cart-row-1" data-price-ex="4.85" data-price-inc="5.34">
+                    <td data-label="Product">
+                      <div class="cart-item__product">
+                        <div style="width:64px;height:64px;border-radius:var(--radius-sm);border:1px solid var(--color-border);background:var(--color-light);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;" aria-hidden="true">🔩</div>
+                        <div>
+                          <a href="product-detail.html" class="cart-item__name">Coach Screw M10 x 50mm Zinc Plated</a>
+                          <div class="cart-item__sku">CSZ1050</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td data-label="SKU"><span class="text-mid text-sm" style="font-family:monospace;">CSZ1050</span></td>
+                    <td data-label="Unit Price">
+                      <span class="item-unit-price">$4.85</span>
+                      <span class="item-gst-suffix text-xs text-mid"> ex GST</span>
+                    </td>
+                    <td data-label="Quantity">
+                      <div class="qty-selector" style="width:120px;">
+                        <button class="qty-btn qty-minus-btn" aria-label="Decrease quantity of Coach Screw M10 x 50mm">−</button>
+                        <input type="number" class="qty-input item-qty" value="10" min="1" max="9999" aria-label="Quantity of Coach Screw M10 x 50mm">
+                        <button class="qty-btn qty-plus-btn" aria-label="Increase quantity of Coach Screw M10 x 50mm">+</button>
+                      </div>
+                    </td>
+                    <td data-label="Total">
+                      <strong class="item-line-total">$48.50</strong>
+                      <div class="item-gst-suffix text-xs text-mid"> ex GST</div>
+                    </td>
+                    <td>
+                      <button class="remove-btn" data-row="cart-row-1" aria-label="Remove Coach Screw M10 x 50mm Zinc Plated from cart">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6m5 0V4a1 1 0 011-1h2a1 1 0 011 1v2"/></svg>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Cart Item 2 -->
+                  <tr id="cart-row-2" data-price-ex="1.20" data-price-inc="1.32">
+                    <td data-label="Product">
+                      <div class="cart-item__product">
+                        <div style="width:64px;height:64px;border-radius:var(--radius-sm);border:1px solid var(--color-border);background:var(--color-light);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;" aria-hidden="true">🔩</div>
+                        <div>
+                          <a href="/products/fasteners/hex-bolt-m12x40mm-zinc-plated-hbm1240" class="cart-item__name">Hex Bolt M12 x 40mm Zinc Plated</a>
+                          <div class="cart-item__sku">HBM1240</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td data-label="SKU"><span class="text-mid text-sm" style="font-family:monospace;">HBM1240</span></td>
+                    <td data-label="Unit Price">
+                      <span class="item-unit-price">$1.20</span>
+                      <span class="item-gst-suffix text-xs text-mid"> ex GST</span>
+                    </td>
+                    <td data-label="Quantity">
+                      <div class="qty-selector" style="width:120px;">
+                        <button class="qty-btn qty-minus-btn" aria-label="Decrease quantity of Hex Bolt M12 x 40mm">−</button>
+                        <input type="number" class="qty-input item-qty" value="50" min="1" max="9999" aria-label="Quantity of Hex Bolt M12 x 40mm">
+                        <button class="qty-btn qty-plus-btn" aria-label="Increase quantity of Hex Bolt M12 x 40mm">+</button>
+                      </div>
+                    </td>
+                    <td data-label="Total">
+                      <strong class="item-line-total">$60.00</strong>
+                      <div class="item-gst-suffix text-xs text-mid"> ex GST</div>
+                    </td>
+                    <td>
+                      <button class="remove-btn" data-row="cart-row-2" aria-label="Remove Hex Bolt M12 x 40mm from cart">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6m5 0V4a1 1 0 011-1h2a1 1 0 011 1v2"/></svg>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Cart Item 3 -->
+                  <tr id="cart-row-3" data-price-ex="0.45" data-price-inc="0.50">
+                    <td data-label="Product">
+                      <div class="cart-item__product">
+                        <div style="width:64px;height:64px;border-radius:var(--radius-sm);border:1px solid var(--color-border);background:var(--color-light);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;" aria-hidden="true">🔩</div>
+                        <div>
+                          <a href="/products/fasteners/hex-nut-washer-m10-zinc-plated-nwm10zp" class="cart-item__name">Hex Nut &amp; Flat Washer M10 ZP</a>
+                          <div class="cart-item__sku">NWM10ZP</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td data-label="SKU"><span class="text-mid text-sm" style="font-family:monospace;">NWM10ZP</span></td>
+                    <td data-label="Unit Price">
+                      <span class="item-unit-price">$0.45</span>
+                      <span class="item-gst-suffix text-xs text-mid"> ex GST</span>
+                    </td>
+                    <td data-label="Quantity">
+                      <div class="qty-selector" style="width:120px;">
+                        <button class="qty-btn qty-minus-btn" aria-label="Decrease quantity of Hex Nut and Flat Washer M10">−</button>
+                        <input type="number" class="qty-input item-qty" value="100" min="1" max="9999" aria-label="Quantity of Hex Nut and Flat Washer M10">
+                        <button class="qty-btn qty-plus-btn" aria-label="Increase quantity of Hex Nut and Flat Washer M10">+</button>
+                      </div>
+                    </td>
+                    <td data-label="Total">
+                      <strong class="item-line-total">$45.00</strong>
+                      <div class="item-gst-suffix text-xs text-mid"> ex GST</div>
+                    </td>
+                    <td>
+                      <button class="remove-btn" data-row="cart-row-3" aria-label="Remove Hex Nut and Flat Washer M10 from cart">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6m5 0V4a1 1 0 011-1h2a1 1 0 011 1v2"/></svg>
+                      </button>
+                    </td>
+                  </tr>
+
+                </tbody>
+              </table>
+            </div>
+
+            <div style="margin-top:var(--spacing-4);">
+              <a href="products.html" class="btn btn-ghost">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                Continue Shopping
+              </a>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               RIGHT: Order Summary
+               ============================================================ -->
+          <aside aria-label="Order summary">
+            <!-- Trust Badges above checkout button -->
+            <div class="cart-trust-badges" style="margin-bottom:var(--spacing-4);">
+              <div class="cart-trust-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                SSL Secured Checkout
+              </div>
+              <div class="cart-trust-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Free Returns Eligible
+              </div>
+              <div class="cart-trust-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                ABN Verified Business
+              </div>
+              <div class="cart-trust-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                Fast Australia-Wide Dispatch
+              </div>
+            </div>
+
+            <div class="order-summary">
+              <div class="order-summary__header">Order Summary</div>
+              <div class="order-summary__body">
+                <div class="summary-line">
+                  <span>Subtotal (<span id="summary-item-count">3 items</span>)</span>
+                  <span id="summary-subtotal-ex">$153.50 ex GST</span>
+                </div>
+                <div class="summary-line">
+                  <span>GST (10%)</span>
+                  <span id="summary-gst">$15.35</span>
+                </div>
+                <div class="summary-line">
+                  <span>Shipping estimate</span>
+                  <span style="color:var(--color-mid);">Calculated at checkout</span>
+                </div>
+                <div class="summary-line" id="promo-discount-line" style="display:none;color:var(--color-success);">
+                  <span>Promo discount</span>
+                  <span id="promo-discount-amount">–$0.00</span>
+                </div>
+                <div class="summary-line summary-line--total">
+                  <span>Total (inc GST)</span>
+                  <span id="summary-total-inc">$168.85</span>
+                </div>
+
+                <!-- Promo Code -->
+                <div class="promo-field">
+                  <label for="promo-input" class="sr-only">Enter promo code</label>
+                  <input type="text" id="promo-input" class="form-control" placeholder="Promo code" aria-describedby="promo-hint">
+                  <button type="button" class="btn btn-secondary btn-sm" id="apply-promo" aria-label="Apply promotional code">Apply</button>
+                </div>
+                <div class="form-hint" id="promo-hint" aria-live="polite"></div>
+
+                <a href="checkout.html" class="btn btn-primary btn-full" style="margin-top:var(--spacing-4);" aria-label="Proceed to checkout">
+                  Proceed to Checkout
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+
+                <!-- Returns policy -->
+                <p style="text-align:center;font-size:var(--font-size-xs);color:var(--color-mid);margin-top:var(--spacing-3);">
+                  Free returns on eligible items within 30 days.
+                  <a href="/returns-policy" style="color:var(--color-primary);">See returns policy.</a>
+                </p>
+
+                <!-- Payment Icons -->
+                <div style="margin-top:var(--spacing-4);">
+                  <div style="font-size:var(--font-size-xs);color:var(--color-mid);margin-bottom:var(--spacing-2);">We accept:</div>
+                  <div class="payment-icons">
+                    <div class="payment-icon" aria-label="Visa accepted">VISA</div>
+                    <div class="payment-icon" aria-label="Mastercard accepted">MC</div>
+                    <div class="payment-icon" aria-label="PayPal accepted">PayPal</div>
+                    <div class="payment-icon" aria-label="Bank Transfer accepted">Bank</div>
+                    <div class="payment-icon" aria-label="AMEX accepted">AMEX</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div><div class="footer__logo-text">CRH Australia</div><p class="footer__desc">Family-owned trade hardware supplier in Moorabbin, VIC. Serving contractors and trade businesses across Australia since 1998.</p><div class="footer__meta">ABN: 12 345 678 901</div><div class="footer__badge"><span aria-hidden="true">🇦🇺</span> Australian Owned &amp; Operated</div></div>
+        <div><div class="footer__col-title">Quick Links</div><nav aria-label="Footer quick links"><ul class="footer__links" role="list"><li><a href="index.html" class="footer__link">Home</a></li><li><a href="products.html" class="footer__link">Products</a></li><li><a href="trade-application.html" class="footer__link">Trade Account</a></li><li><a href="/about" class="footer__link">About Us</a></li></ul></nav></div>
+        <div><div class="footer__col-title">Customer Service</div><nav aria-label="Footer customer service links"><ul class="footer__links" role="list"><li><a href="/track-order" class="footer__link">Track My Order</a></li><li><a href="/returns-policy" class="footer__link">Returns Policy</a></li><li><a href="/faqs" class="footer__link">FAQs</a></li><li><a href="/privacy-policy" class="footer__link">Privacy Policy</a></li></ul></nav></div>
+        <div><div class="footer__col-title">Contact Us</div><address style="font-style:normal;"><div class="footer__contact-item"><a href="tel:+61395550100" class="footer__link">03 9555 0100</a></div><div class="footer__contact-item"><a href="mailto:sales@crh.com.au" class="footer__link">sales@crh.com.au</a></div><div class="footer__contact-item">Mon–Fri 7:30am–5:00pm | Sat 8am–12pm</div></address></div>
+      </div>
+      <div class="footer__bottom"><div class="footer__bottom-inner"><p class="footer__copyright">&copy; 2026 CRH Australia Pty Ltd. All rights reserved.</p><nav class="footer__legal-links" aria-label="Legal links"><a href="/privacy-policy" class="footer__legal-link">Privacy Policy</a><a href="/terms-conditions" class="footer__legal-link">Terms &amp; Conditions</a></nav></div></div>
+    </div>
+  </footer>
+
+  <script>
+    /* Mobile nav */
+    const hamburger = document.querySelector('.hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileNavClose = document.getElementById('mobile-nav-close');
+    const mobileNavOverlay = document.getElementById('mobile-nav-overlay');
+    function openMobileNav() { mobileNav.classList.add('is-open'); mobileNav.setAttribute('aria-hidden','false'); hamburger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+    function closeMobileNav() { mobileNav.classList.remove('is-open'); mobileNav.setAttribute('aria-hidden','true'); hamburger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+    if (hamburger) hamburger.addEventListener('click', openMobileNav);
+    if (mobileNavClose) mobileNavClose.addEventListener('click', closeMobileNav);
+    if (mobileNavOverlay) mobileNavOverlay.addEventListener('click', closeMobileNav);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && mobileNav.classList.contains('is-open')) closeMobileNav(); });
+
+    /* Mega menu */
+    const productNavBtn = document.getElementById('products-nav-btn');
+    const productsMegaMenu = document.getElementById('products-mega-menu');
+    if (productNavBtn && productsMegaMenu) {
+      productNavBtn.addEventListener('click', function() {
+        const isExpanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', String(!isExpanded));
+        productsMegaMenu.setAttribute('aria-hidden', String(isExpanded));
+      });
+      document.addEventListener('click', function(e) {
+        if (!productNavBtn.contains(e.target) && !productsMegaMenu.contains(e.target)) {
+          productNavBtn.setAttribute('aria-expanded','false');
+          productsMegaMenu.setAttribute('aria-hidden','true');
+        }
+      });
+    }
+
+    /* ==============================================================
+       Cart Logic
+       ============================================================== */
+    let showingInc = false;
+    let promoDiscount = 0;
+
+    function getRowData(row) {
+      return {
+        priceEx: parseFloat(row.dataset.priceEx),
+        priceInc: parseFloat(row.dataset.priceInc),
+        qty: parseInt(row.querySelector('.item-qty').value, 10) || 1
+      };
+    }
+
+    function updateRowDisplay(row) {
+      const d = getRowData(row);
+      const price = showingInc ? d.priceInc : d.priceEx;
+      const unitEl = row.querySelector('.item-unit-price');
+      const lineEl = row.querySelector('.item-line-total');
+      if (unitEl) unitEl.textContent = '$' + price.toFixed(2);
+      if (lineEl) lineEl.textContent = '$' + (price * d.qty).toFixed(2);
+    }
+
+    function updateSummary() {
+      let subtotalEx = 0;
+      let subtotalInc = 0;
+      let itemCount = 0;
+
+      document.querySelectorAll('#cart-items-body tr').forEach(row => {
+        const d = getRowData(row);
+        subtotalEx += d.priceEx * d.qty;
+        subtotalInc += d.priceInc * d.qty;
+        itemCount += d.qty;
+      });
+
+      const gst = subtotalInc - subtotalEx;
+      const totalInc = subtotalInc - promoDiscount;
+
+      const subtotalEl = document.getElementById('summary-subtotal-ex');
+      const gstEl = document.getElementById('summary-gst');
+      const totalEl = document.getElementById('summary-total-inc');
+      const countEl = document.getElementById('summary-item-count');
+      const cartCountEl = document.getElementById('cart-item-count');
+
+      if (subtotalEl) subtotalEl.textContent = '$' + subtotalEx.toFixed(2) + ' ex GST';
+      if (gstEl) gstEl.textContent = '$' + gst.toFixed(2);
+      if (totalEl) totalEl.textContent = '$' + totalInc.toFixed(2);
+      const rowCount = document.querySelectorAll('#cart-items-body tr').length;
+      if (countEl) countEl.textContent = rowCount + (rowCount === 1 ? ' item' : ' items');
+      if (cartCountEl) cartCountEl.textContent = rowCount + (rowCount === 1 ? ' item in your cart' : ' items in your cart');
+    }
+
+    /* GST Toggle */
+    const gstToggle = document.getElementById('gst-toggle');
+    if (gstToggle) {
+      gstToggle.addEventListener('change', function() {
+        showingInc = this.checked;
+        this.setAttribute('aria-checked', String(showingInc));
+        document.querySelectorAll('.item-gst-suffix').forEach(el => {
+          el.textContent = showingInc ? ' inc GST' : ' ex GST';
+        });
+        document.querySelectorAll('#cart-items-body tr').forEach(row => updateRowDisplay(row));
+        updateSummary();
+      });
+    }
+
+    /* Qty controls */
+    document.addEventListener('click', function(e) {
+      const btn = e.target.closest('.qty-minus-btn, .qty-plus-btn');
+      if (!btn) return;
+      const row = btn.closest('tr');
+      const qtyInput = row.querySelector('.item-qty');
+      const current = parseInt(qtyInput.value, 10) || 1;
+      if (btn.classList.contains('qty-minus-btn')) {
+        if (current > 1) qtyInput.value = current - 1;
+      } else {
+        qtyInput.value = current + 1;
+      }
+      updateRowDisplay(row);
+      updateSummary();
+    });
+
+    document.querySelectorAll('.item-qty').forEach(input => {
+      input.addEventListener('change', function() {
+        if (parseInt(this.value, 10) < 1 || isNaN(parseInt(this.value, 10))) this.value = 1;
+        const row = this.closest('tr');
+        updateRowDisplay(row);
+        updateSummary();
+      });
+    });
+
+    /* Remove items */
+    document.querySelectorAll('.remove-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const rowId = this.dataset.row;
+        const row = document.getElementById(rowId);
+        if (row) {
+          row.remove();
+          updateSummary();
+          /* If cart is empty, show empty state */
+          const remaining = document.querySelectorAll('#cart-items-body tr').length;
+          if (remaining === 0) {
+            const cartContainer = document.getElementById('cart-container');
+            if (cartContainer) {
+              cartContainer.innerHTML = '<div class="empty-cart"><div class="empty-cart-icon" aria-hidden="true">🛒</div><h2>Your cart is empty</h2><p class="text-mid">You haven\'t added any products yet.</p><a href="products.html" class="btn btn-primary" style="margin-top:var(--spacing-4);">Browse Products</a></div>';
+            }
+          }
+        }
+      });
+    });
+
+    /* Promo Code */
+    const applyPromoBtn = document.getElementById('apply-promo');
+    const promoInput = document.getElementById('promo-input');
+    const promoHint = document.getElementById('promo-hint');
+    const VALID_PROMOS = { 'TRADE10': 0.10, 'CRH15': 0.15 };
+
+    if (applyPromoBtn && promoInput && promoHint) {
+      applyPromoBtn.addEventListener('click', function() {
+        const code = promoInput.value.trim().toUpperCase();
+        if (!code) {
+          promoHint.textContent = 'Please enter a promo code.';
+          promoHint.style.color = 'var(--color-error)';
+          return;
+        }
+        if (VALID_PROMOS[code]) {
+          /* Calculate discount on ex GST subtotal */
+          let subtotalEx = 0;
+          document.querySelectorAll('#cart-items-body tr').forEach(row => {
+            const d = getRowData(row);
+            subtotalEx += d.priceEx * d.qty;
+          });
+          promoDiscount = subtotalEx * VALID_PROMOS[code];
+          promoHint.textContent = `Promo code "${code}" applied — ${VALID_PROMOS[code] * 100}% discount!`;
+          promoHint.style.color = 'var(--color-success)';
+          const discountLine = document.getElementById('promo-discount-line');
+          const discountAmount = document.getElementById('promo-discount-amount');
+          if (discountLine) discountLine.style.display = 'flex';
+          if (discountAmount) discountAmount.textContent = '–$' + promoDiscount.toFixed(2);
+          updateSummary();
+        } else {
+          promoDiscount = 0;
+          promoHint.textContent = 'Invalid promo code. Please try again.';
+          promoHint.style.color = 'var(--color-error)';
+          updateSummary();
+        }
+      });
+    }
+
+    /* Initial render */
+    updateSummary();
+  </script>
+</body>
+</html>

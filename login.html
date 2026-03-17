@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login or Create Account | CRH Australia</title>
+  <meta name="description" content="Sign in to your CRH Australia account or create a new retail or trade account. Access trade pricing, order history and account management.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="layout.css">
+
+  <style>
+    .auth-panel {
+      padding: var(--spacing-8);
+    }
+    .auth-panel h2 {
+      margin-bottom: var(--spacing-6);
+      font-size: var(--font-size-xl);
+    }
+    .signup-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-4);
+      padding: var(--spacing-4);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+      cursor: pointer;
+      margin-bottom: var(--spacing-3);
+      background: var(--color-white);
+    }
+    .signup-option:hover,
+    .signup-option:focus-visible {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(231,26,0,0.08);
+    }
+    .signup-option.highlighted {
+      border-color: var(--color-primary);
+      background-color: rgba(231,26,0,0.02);
+    }
+    .signup-option__icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+      width: 48px;
+      text-align: center;
+    }
+    .signup-option__title {
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--font-size-md);
+      color: var(--color-dark);
+      margin-bottom: var(--spacing-1);
+    }
+    .signup-option__desc {
+      font-size: var(--font-size-sm);
+      color: var(--color-mid);
+      line-height: var(--line-height-normal);
+    }
+    .signup-option__arrow {
+      margin-left: auto;
+      color: var(--color-primary);
+      font-size: var(--font-size-xl);
+      align-self: center;
+      flex-shrink: 0;
+    }
+    .divider-vertical {
+      width: 1px;
+      background-color: var(--color-border);
+      align-self: stretch;
+    }
+    @media (max-width: 767px) {
+      .divider-vertical {
+        width: 100%;
+        height: 1px;
+        align-self: auto;
+      }
+      .auth-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .auth-panel {
+        padding: var(--spacing-6) var(--spacing-4);
+      }
+    }
+  </style>
+</head>
+<body class="page-wrapper">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- TOP BAR -->
+  <div class="top-bar" role="banner">
+    <div class="container">
+      <div class="top-bar__contact">
+        <a href="tel:+61395550100" class="top-bar__link" aria-label="Call CRH Australia on 03 9555 0100">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.89 9.69a19.79 19.79 0 01-3.07-8.67A2 2 0 012.81 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 8.6a16 16 0 006.29 6.29l1-.97a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          03 9555 0100
+        </a>
+        <a href="mailto:sales@crh.com.au" class="top-bar__link" aria-label="Email sales@crh.com.au">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          sales@crh.com.au
+        </a>
+      </div>
+      <div class="top-bar__right">
+        <a href="/track-order" class="top-bar__link" aria-label="Track your order">Track My Order</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header__inner">
+        <a href="index.html" class="header__logo" aria-label="CRH Australia — Home">
+          <div><span class="header__logo-text">CRH Australia</span><span class="header__logo-sub">Trade Hardware Specialists</span></div>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <ul class="main-nav__list" role="list">
+            <li class="main-nav__item"><a href="index.html" class="main-nav__link">Home</a></li>
+            <li class="main-nav__item">
+              <button class="main-nav__link" aria-haspopup="true" aria-expanded="false" aria-controls="products-mega-menu" id="products-nav-btn">Products <svg class="nav-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+              <div class="mega-menu" id="products-mega-menu" aria-hidden="true" role="region" aria-label="Product categories">
+                <div class="mega-menu__grid">
+                  <a href="/products/coolroom-hardware" class="mega-menu__item"><span class="mega-menu__icon" aria-hidden="true">❄️</span><div><div class="mega-menu__name">Coolroom Hardware</div><div class="mega-menu__desc">Hinges, latches, handles &amp; seals</div></div></a>
+                  <a href="/products/refrigeration-components" class="mega-menu__item"><span class="mega-menu__icon" aria-hidden="true">🔧</span><div><div class="mega-menu__name">Refrigeration Components</div><div class="mega-menu__desc">Compressors, fittings &amp; controls</div></div></a>
+                  <a href="/products/fasteners" class="mega-menu__item"><span class="mega-menu__icon" aria-hidden="true">🔩</span><div><div class="mega-menu__name">Fasteners</div><div class="mega-menu__desc">Bolts, screws, nuts &amp; anchors</div></div></a>
+                  <a href="/products/building-materials" class="mega-menu__item"><span class="mega-menu__icon" aria-hidden="true">🏗️</span><div><div class="mega-menu__name">Building Materials</div><div class="mega-menu__desc">Structural, insulation &amp; sheeting</div></div></a>
+                  <a href="/products/tools-accessories" class="mega-menu__item"><span class="mega-menu__icon" aria-hidden="true">🛠️</span><div><div class="mega-menu__name">Tools &amp; Accessories</div><div class="mega-menu__desc">Hand tools, power tools &amp; PPE</div></div></a>
+                  <a href="/products/clearance" class="mega-menu__item"><span class="mega-menu__icon" aria-hidden="true">🏷️</span><div><div class="mega-menu__name">Clearance</div><div class="mega-menu__desc">Special buys &amp; end of line</div></div></a>
+                </div>
+                <div class="mega-menu__footer"><a href="products.html" class="btn btn-primary btn-sm">Browse All Products</a></div>
+              </div>
+            </li>
+            <li class="main-nav__item"><a href="trade-application.html" class="main-nav__link">Trade Account</a></li>
+            <li class="main-nav__item"><a href="/catalogues" class="main-nav__link">Catalogues</a></li>
+            <li class="main-nav__item"><a href="/about" class="main-nav__link">About</a></li>
+            <li class="main-nav__item"><a href="/contact" class="main-nav__link">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header__ctas">
+          <a href="login.html" class="btn btn-secondary btn-sm" aria-current="page">Trade Login</a>
+          <a href="products.html" class="btn btn-primary btn-sm">Shop Now</a>
+        </div>
+        <button class="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="hamburger__bar"></span><span class="hamburger__bar"></span><span class="hamburger__bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-nav__overlay" id="mobile-nav-overlay"></div>
+    <div class="mobile-nav__drawer">
+      <div class="mobile-nav__header"><span class="header__logo-text">CRH Australia</span><button class="mobile-nav__close" id="mobile-nav-close" aria-label="Close navigation menu">✕</button></div>
+      <div class="mobile-nav__links">
+        <a href="index.html" class="mobile-nav__link">Home</a>
+        <a href="products.html" class="mobile-nav__link">Products</a>
+        <a href="trade-application.html" class="mobile-nav__link">Trade Account</a>
+        <a href="/catalogues" class="mobile-nav__link">Catalogues</a>
+        <a href="/about" class="mobile-nav__link">About</a>
+        <a href="/contact" class="mobile-nav__link">Contact</a>
+      </div>
+      <div class="mobile-nav__ctas">
+        <a href="login.html" class="btn btn-secondary btn-full">Trade Login</a>
+        <a href="products.html" class="btn btn-primary btn-full">Shop Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================================================================
+       MAIN
+       ================================================================ -->
+  <main id="main-content">
+    <div class="auth-layout">
+      <div class="container">
+
+        <!-- Page title -->
+        <div class="text-center" style="margin-bottom:var(--spacing-8);">
+          <h1>Account Access</h1>
+          <p class="text-mid">Sign in to your existing account, or create a new one below.</p>
+        </div>
+
+        <div class="card" style="max-width:960px;margin:0 auto;overflow:visible;">
+          <div class="auth-grid" style="grid-template-columns:1fr 1px 1fr;display:grid;">
+
+            <!-- ============================================================
+                 LEFT PANEL — Sign In
+                 ============================================================ -->
+            <div class="auth-panel">
+              <h2>Sign In to Your Account</h2>
+
+              <!-- Login Error Alert (hidden by default) -->
+              <div class="alert alert-error" id="login-error" role="alert" aria-live="assertive" style="display:none;margin-bottom:var(--spacing-4);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span id="login-error-msg">Incorrect email or password. Please try again.</span>
+              </div>
+
+              <form id="login-form" novalidate aria-label="Sign in form">
+                <!-- Email -->
+                <div class="form-group">
+                  <label class="form-label" for="login-email">
+                    Email Address <span class="required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="login-email"
+                    name="email"
+                    class="form-control"
+                    autocomplete="email"
+                    required
+                    aria-required="true"
+                    aria-describedby="login-email-error"
+                    placeholder="you@example.com"
+                  >
+                  <div class="form-error" id="login-email-error" role="alert" style="display:none;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/></svg>
+                    Please enter a valid email address.
+                  </div>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                  <label class="form-label" for="login-password">
+                    Password <span class="required" aria-hidden="true">*</span>
+                  </label>
+                  <div class="password-wrapper">
+                    <input
+                      type="password"
+                      id="login-password"
+                      name="password"
+                      class="form-control"
+                      autocomplete="current-password"
+                      required
+                      aria-required="true"
+                      aria-describedby="login-password-error"
+                    >
+                    <button
+                      type="button"
+                      class="password-toggle"
+                      id="login-pw-toggle"
+                      aria-label="Show password"
+                      aria-pressed="false"
+                    >
+                      <svg id="pw-eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                  <div class="form-error" id="login-password-error" role="alert" style="display:none;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/></svg>
+                    Please enter your password.
+                  </div>
+                </div>
+
+                <!-- Remember me + Forgot password -->
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--spacing-6);">
+                  <label class="form-check" for="remember-me">
+                    <input type="checkbox" id="remember-me" name="remember" class="form-check-input">
+                    <span class="form-check-label">Remember me on this device</span>
+                  </label>
+                  <a href="/forgot-password" style="font-size:var(--font-size-sm);color:var(--color-primary);">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="sign-in-btn">
+                  Sign In
+                </button>
+
+                <p style="text-align:center;margin-top:var(--spacing-4);font-size:var(--font-size-sm);color:var(--color-mid);">
+                  Trade account holders will be redirected to your trade dashboard after login.
+                </p>
+              </form>
+            </div>
+
+            <!-- Vertical divider -->
+            <div class="divider-vertical" aria-hidden="true"></div>
+
+            <!-- ============================================================
+                 RIGHT PANEL — New Customers
+                 ============================================================ -->
+            <div class="auth-panel">
+              <h2>New to CRH Australia?</h2>
+              <p style="color:var(--color-mid);margin-bottom:var(--spacing-6);font-size:var(--font-size-sm);">
+                Choose the account type that suits you. Both are free to create.
+              </p>
+
+              <!-- Option 1: Trade Account -->
+              <a href="trade-application.html" class="signup-option highlighted" aria-describedby="trade-option-desc">
+                <div class="signup-option__icon" aria-hidden="true">🏗️</div>
+                <div style="flex:1;">
+                  <div class="signup-option__title">Apply for a Trade Account</div>
+                  <p class="signup-option__desc" id="trade-option-desc">
+                    For businesses, contractors &amp; trade professionals.
+                    Access exclusive trade pricing, bulk orders, credit terms up to $50,000,
+                    and a dedicated account manager. Approved in 2 business days.
+                  </p>
+                  <div style="margin-top:var(--spacing-2);display:flex;flex-wrap:wrap;gap:var(--spacing-1);">
+                    <span class="badge badge-success">Trade Pricing</span>
+                    <span class="badge badge-light">Credit Terms</span>
+                    <span class="badge badge-light">Bulk Orders</span>
+                  </div>
+                </div>
+                <div class="signup-option__arrow" aria-hidden="true">›</div>
+              </a>
+
+              <!-- Option 2: Retail Account -->
+              <a href="/register" class="signup-option" aria-describedby="retail-option-desc">
+                <div class="signup-option__icon" aria-hidden="true">🛒</div>
+                <div style="flex:1;">
+                  <div class="signup-option__title">Create a Retail Account</div>
+                  <p class="signup-option__desc" id="retail-option-desc">
+                    For individuals and one-off buyers.
+                    Save your addresses, track orders, and manage your purchase history.
+                    Guest checkout also available — no account required.
+                  </p>
+                </div>
+                <div class="signup-option__arrow" aria-hidden="true">›</div>
+              </a>
+
+              <p style="font-size:var(--font-size-xs);color:var(--color-mid);margin-top:var(--spacing-4);">
+                Not ready to create an account? You can also
+                <a href="checkout.html" style="color:var(--color-primary);">continue as a guest</a>
+                at checkout.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Trust signals -->
+        <div style="display:flex;align-items:center;justify-content:center;gap:var(--spacing-8);margin-top:var(--spacing-8);flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:var(--spacing-2);font-size:var(--font-size-sm);color:var(--color-mid);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            256-bit SSL encryption
+          </div>
+          <div style="display:flex;align-items:center;gap:var(--spacing-2);font-size:var(--font-size-sm);color:var(--color-mid);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Your data is protected
+          </div>
+          <div style="display:flex;align-items:center;gap:var(--spacing-2);font-size:var(--font-size-sm);color:var(--color-mid);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+            Australian business
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo-text">CRH Australia</div>
+          <p class="footer__desc">Family-owned trade hardware supplier in Moorabbin, VIC. Serving contractors and trade businesses across Australia since 1998.</p>
+          <div class="footer__meta">ABN: 12 345 678 901</div>
+          <div class="footer__badge"><span aria-hidden="true">🇦🇺</span> Australian Owned &amp; Operated</div>
+        </div>
+        <div>
+          <div class="footer__col-title">Quick Links</div>
+          <nav aria-label="Footer quick links"><ul class="footer__links" role="list">
+            <li><a href="index.html" class="footer__link">Home</a></li>
+            <li><a href="products.html" class="footer__link">Products</a></li>
+            <li><a href="trade-application.html" class="footer__link">Trade Account</a></li>
+            <li><a href="/about" class="footer__link">About Us</a></li>
+            <li><a href="/contact" class="footer__link">Contact</a></li>
+          </ul></nav>
+        </div>
+        <div>
+          <div class="footer__col-title">Customer Service</div>
+          <nav aria-label="Footer customer service links"><ul class="footer__links" role="list">
+            <li><a href="/track-order" class="footer__link">Track My Order</a></li>
+            <li><a href="/returns-policy" class="footer__link">Returns Policy</a></li>
+            <li><a href="/faqs" class="footer__link">FAQs</a></li>
+            <li><a href="/privacy-policy" class="footer__link">Privacy Policy</a></li>
+          </ul></nav>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact Us</div>
+          <address style="font-style:normal;">
+            <div class="footer__contact-item"><svg class="footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.89 9.69a19.79 19.79 0 01-3.07-8.67A2 2 0 012.81 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 8.6a16 16 0 006.29 6.29l1-.97a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><a href="tel:+61395550100" class="footer__link">03 9555 0100</a></div>
+            <div class="footer__contact-item"><svg class="footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>Mon–Fri: 7:30am–5:00pm | Sat: 8:00am–12:00pm</div>
+          </address>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <div class="footer__bottom-inner">
+          <p class="footer__copyright">&copy; 2026 CRH Australia Pty Ltd. All rights reserved.</p>
+          <nav class="footer__legal-links" aria-label="Legal links"><a href="/privacy-policy" class="footer__legal-link">Privacy Policy</a><a href="/terms-conditions" class="footer__legal-link">Terms &amp; Conditions</a></nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Mobile nav */
+    const hamburger = document.querySelector('.hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileNavClose = document.getElementById('mobile-nav-close');
+    const mobileNavOverlay = document.getElementById('mobile-nav-overlay');
+    function openMobileNav() { mobileNav.classList.add('is-open'); mobileNav.setAttribute('aria-hidden','false'); hamburger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+    function closeMobileNav() { mobileNav.classList.remove('is-open'); mobileNav.setAttribute('aria-hidden','true'); hamburger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+    if (hamburger) hamburger.addEventListener('click', openMobileNav);
+    if (mobileNavClose) mobileNavClose.addEventListener('click', closeMobileNav);
+    if (mobileNavOverlay) mobileNavOverlay.addEventListener('click', closeMobileNav);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && mobileNav.classList.contains('is-open')) closeMobileNav(); });
+
+    /* Mega menu */
+    const productNavBtn = document.getElementById('products-nav-btn');
+    const productsMegaMenu = document.getElementById('products-mega-menu');
+    if (productNavBtn && productsMegaMenu) {
+      productNavBtn.addEventListener('click', function() {
+        const isExpanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', String(!isExpanded));
+        productsMegaMenu.setAttribute('aria-hidden', String(isExpanded));
+      });
+      document.addEventListener('click', function(e) {
+        if (!productNavBtn.contains(e.target) && !productsMegaMenu.contains(e.target)) {
+          productNavBtn.setAttribute('aria-expanded','false');
+          productsMegaMenu.setAttribute('aria-hidden','true');
+        }
+      });
+    }
+
+    /* Password show/hide */
+    const pwToggle = document.getElementById('login-pw-toggle');
+    const pwInput = document.getElementById('login-password');
+    if (pwToggle && pwInput) {
+      pwToggle.addEventListener('click', function() {
+        const isShown = pwInput.type === 'text';
+        pwInput.type = isShown ? 'password' : 'text';
+        this.setAttribute('aria-label', isShown ? 'Show password' : 'Hide password');
+        this.setAttribute('aria-pressed', String(!isShown));
+      });
+    }
+
+    /* Login form validation */
+    const loginForm = document.getElementById('login-form');
+    if (loginForm) {
+      loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        let isValid = true;
+
+        const emailEl = document.getElementById('login-email');
+        const emailErr = document.getElementById('login-email-error');
+        const pwEl = document.getElementById('login-password');
+        const pwErr = document.getElementById('login-password-error');
+
+        /* Validate email */
+        if (!emailEl.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value)) {
+          emailEl.classList.add('is-error');
+          emailEl.setAttribute('aria-invalid','true');
+          emailErr.style.display = 'flex';
+          isValid = false;
+        } else {
+          emailEl.classList.remove('is-error');
+          emailEl.removeAttribute('aria-invalid');
+          emailErr.style.display = 'none';
+        }
+
+        /* Validate password */
+        if (!pwEl.value) {
+          pwEl.classList.add('is-error');
+          pwEl.setAttribute('aria-invalid','true');
+          pwErr.style.display = 'flex';
+          isValid = false;
+        } else {
+          pwEl.classList.remove('is-error');
+          pwEl.removeAttribute('aria-invalid');
+          pwErr.style.display = 'none';
+        }
+
+        if (isValid) {
+          /* Simulate login — in production this would POST to server */
+          const btn = document.getElementById('sign-in-btn');
+          btn.textContent = 'Signing in…';
+          btn.disabled = true;
+          setTimeout(() => {
+            /* Show error for demo */
+            const errEl = document.getElementById('login-error');
+            errEl.style.display = 'flex';
+            btn.textContent = 'Sign In';
+            btn.disabled = false;
+            errEl.focus();
+          }, 1000);
+        } else {
+          /* Focus first error */
+          const firstErr = loginForm.querySelector('.form-control.is-error');
+          if (firstErr) firstErr.focus();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
