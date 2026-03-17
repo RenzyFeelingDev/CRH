@@ -1,0 +1,24 @@
+{
+  "name": "crh-australia",
+  "version": "1.0.0",
+  "description": "CRH Australia — Trade Hardware Supplier website (Coolroom, Refrigeration & Fasteners)",
+  "homepage": "https://crh.com.au",
+  "scripts": {
+    "start": "npx serve . --listen 3000",
+    "dev": "npx serve . --listen 3000"
+  },
+  "keywords": [
+    "crh",
+    "trade-hardware",
+    "coolroom",
+    "refrigeration",
+    "fasteners",
+    "australia"
+  ],
+  "author": "CRH Australia",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}
